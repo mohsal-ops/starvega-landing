@@ -37,9 +37,12 @@ export default async function Offer() {
           Month to month, no contract. Or pay once and run it yourself. No commission on any plan, ever.
         </p>
 
-        <div data-reveal-stagger className="mt-12 grid gap-4 lg:grid-cols-3">
+        {/* Phones: the 3 plans side by side in a swipe row (the next one peeks in),
+            so they can be compared without scrolling down past each one. */}
+        <p className="mt-8 text-sm text-white/55 lg:hidden">Swipe to compare the 3 plans →</p>
+        <div data-no-sticky className="-mx-4 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 pt-3 [scrollbar-width:none] lg:mx-0 lg:mt-12 lg:grid lg:snap-none lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:p-0 [&::-webkit-scrollbar]:hidden">
           {/* Founding */}
-          <div className="relative flex flex-col rounded-3xl border-2 border-amber bg-white/[0.05] p-6 sm:p-7">
+          <div className="relative flex flex-col rounded-3xl border-2 border-amber bg-white/[0.05] p-6 sm:p-7 w-[84%] shrink-0 snap-center lg:w-auto">
             <span className="absolute -top-3 left-6 rounded-full bg-amber px-3 py-1 text-xs font-bold text-ink">
               {spots > 0 ? `${spots} of ${R.foundingSpots} spots left` : "All spots taken"}
             </span>
@@ -61,7 +64,7 @@ export default async function Offer() {
           </div>
 
           {/* Regulars Engine */}
-          <div className="flex flex-col rounded-3xl border border-white/15 bg-white/[0.03] p-6 sm:p-7">
+          <div className="flex flex-col rounded-3xl border border-white/15 bg-white/[0.03] p-6 sm:p-7 w-[84%] shrink-0 snap-center lg:w-auto">
             <p className="text-white/70">{R.name}</p>
             <p className="mt-2 text-5xl font-semibold tracking-tight">
               {formatUsd(R.monthly)}<span className="text-lg text-white/60">/mo</span>
@@ -76,7 +79,7 @@ export default async function Offer() {
           </div>
 
           {/* Own it */}
-          <div className="flex flex-col rounded-3xl border border-white/15 p-6 sm:p-7">
+          <div className="flex flex-col rounded-3xl border border-white/15 p-6 sm:p-7 w-[84%] shrink-0 snap-center lg:w-auto">
             <p className="text-white/70">Own it</p>
             <p className="mt-2 text-5xl font-semibold tracking-tight">from {formatUsd(lowest)}</p>
             <p className="mt-1 text-sm text-white/60">paid once · first year of care free, then $39/mo</p>
@@ -157,7 +160,27 @@ export default async function Offer() {
         </div>
 
         {/* Compare */}
-        <div data-reveal className="mt-16 overflow-x-auto rounded-3xl border border-white/15">
+        {/* Phones: one row per company, everything readable without sideways scrolling */}
+        <div className="mt-16 space-y-3 sm:hidden">
+          {[
+            { n: "Owner.com", m: "$499/mo", w: "You run automatic tools", c: "No bag cards", a: "Support team after launch", us: false },
+            { n: "Popmenu", m: "$179 - $499/mo", w: "You run the tools", c: "No bag cards", a: "Support team after launch", us: false },
+            { n: "Starvega", m: `${formatUsd(R.monthly)}/mo`, w: "I write and send your texts", c: "Bag cards, designed for you", a: "Same person, every month", us: true },
+          ].map((r) => (
+            <div key={r.n} className={`rounded-2xl border p-4 ${r.us ? "border-gain-bright/50 bg-gain-bright/[0.07]" : "border-white/15"}`}>
+              <div className="flex items-baseline justify-between">
+                <p className={`font-semibold ${r.us ? "text-white" : "text-white/85"}`}>{r.n}</p>
+                <p className="font-semibold tabular-nums">{r.m}</p>
+              </div>
+              <ul className={`mt-2 space-y-1 text-sm ${r.us ? "text-white" : "text-white/60"}`}>
+                <li>{r.us ? "✓" : "·"} {r.w}</li>
+                <li>{r.us ? "✓" : "·"} {r.c}</li>
+                <li>{r.us ? "✓" : "·"} {r.a}</li>
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div data-reveal className="mt-16 hidden overflow-x-auto rounded-3xl border border-white/15 sm:block">
           <table className="w-full min-w-[40rem] text-left text-[15px]">
             <thead className="bg-white/[0.04] text-sm text-white/60">
               <tr>

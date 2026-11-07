@@ -19,7 +19,7 @@ export default function Problem() {
           Keep the apps for new customers. This is what the repeat orders cost you today. Move the slider to your numbers.
         </p>
 
-        <div data-reveal className="mt-10">
+        <div data-reveal data-no-sticky className="mt-10">
           <ProfitCalculator />
         </div>
 

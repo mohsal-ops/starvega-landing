@@ -79,7 +79,38 @@ export default function Steps() {
               <div className="flex-1 rounded-2xl border border-line bg-bg p-5 sm:p-6">
                 <h3 className="text-xl font-semibold tracking-tight">{s.title}</h3>
                 <p className="mt-1.5 leading-relaxed text-ink-soft">{s.blurb}</p>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                {/* Phones: who-does-what folds away so the 6 steps read in one short scroll */}
+                <details className="group mt-3 lg:hidden">
+                  <summary className="flex min-h-[40px] cursor-pointer list-none items-center gap-2 text-sm font-semibold text-amber-deep [&::-webkit-details-marker]:hidden">
+                    <span className="grid h-5 w-5 place-items-center rounded-full border border-amber-deep/40 text-xs transition-transform group-open:rotate-45">+</span>
+                    Who does what
+                  </summary>
+                  <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-deep">You</p>
+                      <ul className="space-y-1.5 text-[15px]">
+                        {s.you.map((x) => (
+                          <li key={x} className="flex gap-2">
+                            <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-amber" />
+                            {x}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-gain">Me</p>
+                      <ul className="space-y-1.5 text-[15px] text-ink-soft">
+                        {s.me.map((x) => (
+                          <li key={x} className="flex gap-2">
+                            <span aria-hidden className="text-gain">✓</span>
+                            {x}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </details>
+                <div className="mt-4 hidden gap-4 sm:grid-cols-2 lg:grid">
                   <div>
                     <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-deep">You</p>
                     <ul className="space-y-1.5 text-[15px]">

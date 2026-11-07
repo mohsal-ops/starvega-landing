@@ -11,17 +11,22 @@ export default function StickyCta() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const forms = Array.from(document.querySelectorAll("[data-lead-form]"));
+    // Also steps aside for interactive pieces marked [data-no-sticky] (the story
+    // card, the calculator...) so it never covers their buttons.
+    const forms = Array.from(document.querySelectorAll("[data-lead-form], [data-no-sticky]"));
     if (!forms.length) return;
     const visible = new Set<Element>();
     const update = () => setShow(visible.size === 0 && window.scrollY > 400);
-    const io = new IntersectionObserver((entries) => {
+    const io = new IntersectionObserver(
+      (entries) => {
       for (const e of entries) {
         if (e.isIntersecting) visible.add(e.target);
         else visible.delete(e.target);
       }
       update();
-    });
+      },
+      { threshold: [0, 0.25], rootMargin: "0px 0px -15% 0px" },
+    );
     forms.forEach((f) => io.observe(f));
     window.addEventListener("scroll", update, { passive: true });
     return () => {

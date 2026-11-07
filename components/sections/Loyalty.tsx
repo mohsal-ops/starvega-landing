@@ -24,6 +24,14 @@ export default function Loyalty() {
             The apps keep your customers. <span className="text-gain">Your club brings them back.</span>
           </h2>
 
+          {/* Phones: the text message right under the claim it proves (desktop shows it on the right). */}
+          <div className="relative -mb-36 mt-6 flex justify-center lg:hidden">
+            <div aria-hidden className="absolute inset-x-10 top-6 bottom-28 -z-10 rounded-full bg-gain/15 blur-3xl" />
+            <div className="origin-top scale-[0.78]">
+              <PhoneMockup />
+            </div>
+          </div>
+
           <div data-reveal-stagger className="mt-8 grid grid-cols-2 gap-3">
             <div className="rounded-2xl border border-gain/25 bg-gain/[0.06] p-4">
               <p className="text-[clamp(1.75rem,6vw,2.5rem)] font-semibold leading-none tracking-[-0.02em] text-gain">65-80%</p>
@@ -70,7 +78,7 @@ export default function Loyalty() {
           </ul>
         </div>
 
-        <div data-reveal className="relative flex justify-center">
+        <div data-reveal className="relative hidden justify-center lg:flex">
           <div aria-hidden className="absolute inset-x-8 top-10 bottom-10 -z-10 rounded-full bg-gain/15 blur-3xl" />
           <PhoneMockup className="float" />
         </div>

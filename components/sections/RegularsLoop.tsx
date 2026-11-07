@@ -248,69 +248,196 @@ function Scene({ k }: { k: (typeof BEATS)[number]["k"] }) {
   );
 }
 
-export default function RegularsLoop() {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.35 });
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (!inView || paused || reduce) return;
-    const t = setTimeout(() => setI((x) => (x + 1) % BEATS.length), MS);
-    return () => clearTimeout(t);
-  }, [i, inView, paused, reduce]);
-
+/** Phone: one card that fits the screen, like an Instagram story. Progress
+ *  bars on top, the scene in the middle (scaled to the space), the step's
+ *  words right under it. Tap right/left or swipe to move, press and hold to
+ *  pause. Nothing to scroll back and forth for. */
+function StoryCard({ i, setI, playing, setHeld }: { i: number; setI: (n: number) => void; playing: boolean; setHeld: (v: boolean) => void }) {
+  const stage = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.8);
+  const start = useRef<{ x: number; y: number; t: number } | null>(null);
   const b = BEATS[i];
-  return (
-    <section id="loop" className="relative overflow-hidden bg-[#fbf7f1] px-4 py-20 sm:px-10 sm:py-28">
-      <div aria-hidden className="pointer-events-none absolute -left-40 top-20 h-[420px] w-[420px] rounded-full bg-amber/20 blur-3xl" />
-      <div ref={ref} className="relative mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1fr]">
-        <div>
-          <p data-reveal className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-amber-deep">How it works, in 30 seconds</p>
-          <h2 data-reveal className="text-[clamp(2rem,5.5vw,3.4rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-ink">
-            The apps bring them <span className="text-loss">once</span>. We bring them <span className="text-gain">back</span>, to you.
-          </h2>
-          <ol className="mt-10 space-y-2" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-            {BEATS.map((x, n) => (
-              <li key={x.k}>
-                <button
-                  type="button"
-                  onClick={() => setI(n)}
-                  className={`group flex w-full items-start gap-4 rounded-2xl p-3 text-left transition-colors ${n === i ? "bg-white shadow-[0_10px_30px_-18px_rgba(0,0,0,0.35)]" : "hover:bg-white/60"}`}
-                >
-                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold transition-colors ${n === i ? "bg-ink text-white" : n < i ? "bg-gain text-white" : "bg-white text-ink-soft"}`}>
-                    {n < i ? "✓" : x.n}
-                  </span>
-                  <span className="min-w-0">
-                    <span className={`block text-[17px] font-semibold ${n === i ? "text-ink" : "text-ink-soft"}`}>{x.t}</span>
-                    <AnimatePresence initial={false}>
-                      {n === i && (
-                        <motion.span initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="block overflow-hidden text-[15px] leading-relaxed text-ink-soft">
-                          {x.d}
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
-                    {n === i && !reduce && !paused && inView && (
-                      <motion.span key={`bar-${i}`} className="mt-2 block h-0.5 rounded-full bg-amber" initial={{ width: 0 }} animate={{ width: "100%" }} transition={{ duration: MS / 1000, ease: "linear" }} />
-                    )}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </div>
 
-        <div className="relative order-first grid min-h-[480px] place-items-center pb-12 lg:order-none lg:min-h-[500px]">
-          <div aria-hidden className="absolute h-[360px] w-[360px] rounded-full bg-[conic-gradient(from_90deg,#e8833a33,#3ddc8433,#e8833a33)] blur-2xl" />
+  // Fit the drawing (about 310x440) into whatever space the card gives it.
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const fit = () => setScale(Math.max(0.5, Math.min(1, el.clientHeight / 440, el.clientWidth / 310)));
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const go = (d: number) => setI((i + d + BEATS.length) % BEATS.length);
+
+  return (
+    <div
+      data-no-sticky
+      className="relative flex h-[min(640px,calc(100svh-170px))] min-h-[470px] select-none flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_-30px_rgba(0,0,0,0.45)] ring-1 ring-black/5"
+      onPointerDown={(e) => {
+        start.current = { x: e.clientX, y: e.clientY, t: Date.now() };
+        setHeld(true);
+      }}
+      onPointerUp={(e) => {
+        setHeld(false);
+        const s = start.current;
+        start.current = null;
+        if (!s) return;
+        const dx = e.clientX - s.x;
+        const dy = e.clientY - s.y;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) return go(dx < 0 ? 1 : -1); // swipe
+        if (Date.now() - s.t > 350 || Math.abs(dy) > 12) return; // a hold or a scroll, not a tap
+        const r = (e.currentTarget as HTMLDivElement).getBoundingClientRect();
+        go(e.clientX - r.left < r.width * 0.33 ? -1 : 1); // tap: left third = back
+      }}
+      onPointerCancel={() => {
+        setHeld(false);
+        start.current = null;
+      }}
+      style={{ touchAction: "pan-y" }}
+    >
+      {/* story progress */}
+      <div className="flex gap-1 px-4 pt-4">
+        {BEATS.map((x, n) => (
+          <span key={x.k} className="h-[3px] flex-1 overflow-hidden rounded-full bg-black/10">
+            {n < i && <span className="block h-full w-full bg-ink" />}
+            {n === i && (
+              <motion.span
+                key={`p-${i}-${playing}`}
+                className="block h-full bg-ink"
+                initial={{ width: playing ? "0%" : "100%" }}
+                animate={{ width: "100%" }}
+                transition={{ duration: playing ? MS / 1000 : 0, ease: "linear" }}
+              />
+            )}
+          </span>
+        ))}
+      </div>
+      <div className="flex items-center justify-between px-4 pt-2 text-[11px] font-medium text-ink-soft">
+        <span>Step {b.n} of {BEATS.length}</span>
+        <span>{playing ? "Tap to skip · hold to pause" : "Paused"}</span>
+      </div>
+
+      {/* the scene, scaled to fit */}
+      <div ref={stage} className="relative min-h-0 flex-1">
+        <div aria-hidden className="absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[conic-gradient(from_90deg,#e8833a33,#3ddc8433,#e8833a33)] blur-2xl" />
+        <div className="absolute left-1/2 top-1/2 h-[440px] w-[310px]" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
           <AnimatePresence mode="wait">
-            <motion.div key={b.k} {...(reduce ? {} : pop)} transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }} className="relative">
+            <motion.div key={b.k} {...pop} transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }} className="grid h-full w-full place-items-center">
               <Scene k={b.k} />
             </motion.div>
           </AnimatePresence>
-          <p className="absolute bottom-0 text-center text-sm text-ink-soft">
-            Step {b.n} of {BEATS.length} · {b.t}
-          </p>
+        </div>
+      </div>
+
+      {/* the words for THIS step, right under its picture */}
+      <div className="border-t border-line/70 bg-[#fffdf9] px-5 pb-5 pt-4">
+        <AnimatePresence mode="wait">
+          <motion.div key={b.k} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }}>
+            <p className="text-[19px] font-semibold leading-snug text-ink">{b.t}</p>
+            <p className="mt-1 min-h-[3em] text-[15px] leading-relaxed text-ink-soft">{b.d}</p>
+          </motion.div>
+        </AnimatePresence>
+        <div className="mt-3 flex items-center justify-between">
+          <button type="button" aria-label="Previous step" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onClick={() => go(-1)} className="grid h-10 w-10 place-items-center rounded-full border border-line text-lg text-ink">‹</button>
+          <div className="flex gap-1.5">
+            {BEATS.map((x, n) => (
+              <span key={x.k} className={`h-1.5 rounded-full transition-all ${n === i ? "w-5 bg-ink" : "w-1.5 bg-black/15"}`} />
+            ))}
+          </div>
+          <button type="button" aria-label="Next step" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onClick={() => go(1)} className="grid h-10 w-10 place-items-center rounded-full bg-ink text-lg text-white">›</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function RegularsLoop() {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.5 });
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false); // desktop: mouse over the list
+  const [held, setHeld] = useState(false); // phone: finger held on the card
+  const playing = inView && !paused && !held && !reduce;
+
+  // Start at step 1 each time the section comes into view, so nobody lands in
+  // the middle of the story.
+  const wasInView = useRef(false);
+  useEffect(() => {
+    if (inView && !wasInView.current) setI(0);
+    wasInView.current = inView;
+  }, [inView]);
+
+  useEffect(() => {
+    if (!playing) return;
+    const t = setTimeout(() => setI((x) => (x + 1) % BEATS.length), MS);
+    return () => clearTimeout(t);
+  }, [i, playing]);
+
+  const b = BEATS[i];
+  return (
+    <section id="loop" className="relative overflow-hidden bg-[#fbf7f1] px-4 py-14 sm:px-10 sm:py-28">
+      <div aria-hidden className="pointer-events-none absolute -left-40 top-20 h-[420px] w-[420px] rounded-full bg-amber/20 blur-3xl" />
+      <div ref={ref} className="relative mx-auto w-full max-w-6xl">
+        {/* PHONE: compact title + one-screen story card */}
+        <div className="lg:hidden">
+          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-amber-deep">How it works, in 30 seconds</p>
+          <h2 className="mb-5 text-[clamp(1.6rem,7vw,2.2rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-ink">
+            The apps bring them <span className="text-loss">once</span>. We bring them <span className="text-gain">back</span>.
+          </h2>
+          <StoryCard i={i} setI={setI} playing={playing} setHeld={setHeld} />
+        </div>
+
+        {/* DESKTOP: list on the left, the scene on the right, both always visible */}
+        <div className="hidden items-center gap-12 lg:grid lg:grid-cols-[1fr_1fr]">
+          <div>
+            <p data-reveal className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-amber-deep">How it works, in 30 seconds</p>
+            <h2 data-reveal className="text-[clamp(2rem,5.5vw,3.4rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-ink">
+              The apps bring them <span className="text-loss">once</span>. We bring them <span className="text-gain">back</span>, to you.
+            </h2>
+            <ol className="mt-10 space-y-2" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+              {BEATS.map((x, n) => (
+                <li key={x.k}>
+                  <button
+                    type="button"
+                    onClick={() => setI(n)}
+                    className={`group flex w-full items-start gap-4 rounded-2xl p-3 text-left transition-colors ${n === i ? "bg-white shadow-[0_10px_30px_-18px_rgba(0,0,0,0.35)]" : "hover:bg-white/60"}`}
+                  >
+                    <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold transition-colors ${n === i ? "bg-ink text-white" : n < i ? "bg-gain text-white" : "bg-white text-ink-soft"}`}>
+                      {n < i ? "✓" : x.n}
+                    </span>
+                    <span className="min-w-0">
+                      <span className={`block text-[17px] font-semibold ${n === i ? "text-ink" : "text-ink-soft"}`}>{x.t}</span>
+                      <AnimatePresence initial={false}>
+                        {n === i && (
+                          <motion.span initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="block overflow-hidden text-[15px] leading-relaxed text-ink-soft">
+                            {x.d}
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                      {n === i && playing && (
+                        <motion.span key={`bar-${i}`} className="mt-2 block h-0.5 rounded-full bg-amber" initial={{ width: 0 }} animate={{ width: "100%" }} transition={{ duration: MS / 1000, ease: "linear" }} />
+                      )}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="relative grid min-h-[500px] place-items-center pb-12">
+            <div aria-hidden className="absolute h-[360px] w-[360px] rounded-full bg-[conic-gradient(from_90deg,#e8833a33,#3ddc8433,#e8833a33)] blur-2xl" />
+            <AnimatePresence mode="wait">
+              <motion.div key={b.k} {...(reduce ? {} : pop)} transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }} className="relative">
+                <Scene k={b.k} />
+              </motion.div>
+            </AnimatePresence>
+            <p className="absolute bottom-0 text-center text-sm text-ink-soft">
+              Step {b.n} of {BEATS.length} · {b.t}
+            </p>
+          </div>
         </div>
       </div>
     </section>
