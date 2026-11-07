@@ -3,17 +3,22 @@
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/track-client";
 import { openWidget } from "@/lib/widget-cta";
-import { PACKAGES, CARE_MONTHLY_USD, CARE_FREE_MONTHS } from "@/lib/pricing";
+import { PACKAGES, CARE_MONTHLY_USD, CARE_FREE_MONTHS, REGULARS } from "@/lib/pricing";
 
-// The page's "see your own number" moment. The owner drags their monthly
-// delivery-app sales and picks their DoorDash tier; RED shows what the apps take,
-// GREEN what they keep on their own site (+ a conservative loyalty estimate), and
-// how fast the site pays for itself. Every assumption is printed under the result.
+// The page's "see your own number" moment (offer v3: repeat orders). The owner
+// drags their monthly delivery-app sales and picks their DoorDash tier. RED is
+// what the apps take on REPEAT orders (new customers stay on the apps), GREEN is
+// what they keep when those regulars order direct (+ a conservative loyalty
+// estimate), set against the Regulars Engine's monthly price. Every assumption
+// is printed under the result.
 
 const CARD_FEE = 0.03; // typical card processing on their own site
 const LOYALTY_JOIN = 0.2; // 1 in 5 customers join the club (assumption, stated)
 const LOYALTY_LIFT = 0.2; // members visit ~20% more (cited industry figure)
 const TIERS = [15, 25, 30];
+// Share of sales that comes from repeat customers: 65%, the LOW end of the
+// 65-80% industry figure cited in the Loyalty section. Only these move to the site.
+const REPEAT_SHARE = 0.65;
 const SITE_PRICE = PACKAGES.find((p) => p.popular)?.price ?? 999;
 
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
@@ -61,10 +66,12 @@ export function ProfitCalculator() {
     track("calc_used");
   };
 
-  const lostMonth = sales * (rate / 100);
-  const keptMonth = sales * (rate / 100 - CARD_FEE);
+  const repeat = sales * REPEAT_SHARE;
+  const lostMonth = repeat * (rate / 100);
+  const keptMonth = repeat * (rate / 100 - CARD_FEE);
   const loyaltyMonth = sales * LOYALTY_JOIN * LOYALTY_LIFT;
   const gainMonth = keptMonth + loyaltyMonth;
+  const timesOver = gainMonth / REGULARS.monthly;
   const paybackDays = Math.max(1, Math.ceil(SITE_PRICE / (gainMonth / 30)));
 
   const tLost = useTween(lostMonth);
@@ -126,27 +133,27 @@ export function ProfitCalculator() {
       {/* results */}
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border border-loss-bright/30 bg-loss-bright/[0.08] p-5">
-          <p className="text-sm font-medium text-loss-bright">Today, with the apps</p>
+          <p className="text-sm font-medium text-loss-bright">Today: your regulars reorder on the apps</p>
           <p className="mt-2 text-[clamp(2.25rem,8vw,3rem)] font-semibold leading-none tracking-[-0.02em] tabular-nums text-loss-bright">
             -{usd(tLost)}
             <span className="text-base font-medium text-loss-bright/70"> /month</span>
           </p>
           <p className="mt-2 text-white/70">
-            <span className="font-semibold tabular-nums text-loss-bright">-{usd(tLostYear)}</span> a year in commission
+            <span className="font-semibold tabular-nums text-loss-bright">-{usd(tLostYear)}</span> a year in commission on repeat orders
           </p>
         </div>
         <div className="rounded-2xl border border-gain-bright/30 bg-gain-bright/[0.08] p-5">
-          <p className="text-sm font-medium text-gain-bright">With your own site</p>
+          <p className="text-sm font-medium text-gain-bright">When they order from you instead</p>
           <p className="mt-2 text-[clamp(2.25rem,8vw,3rem)] font-semibold leading-none tracking-[-0.02em] tabular-nums text-gain-bright">
             +{usd(tGainYear)}
             <span className="text-base font-medium text-gain-bright/70"> /year</span>
           </p>
           <ul className="mt-3 space-y-1 text-sm text-white/70">
             <li>
-              <span className="font-semibold tabular-nums text-gain-bright">+{usd(tKept)}</span>/mo kept from commission
+              <span className="font-semibold tabular-nums text-gain-bright">+{usd(tKept)}</span>/mo you keep on repeat orders
             </li>
             <li>
-              <span className="font-semibold tabular-nums text-gain-bright">+{usd(tLoyalty)}</span>/mo from regulars coming back
+              <span className="font-semibold tabular-nums text-gain-bright">+{usd(tLoyalty)}</span>/mo from regulars coming back more often
             </li>
           </ul>
         </div>
@@ -154,11 +161,20 @@ export function ProfitCalculator() {
 
       <div className="mt-4 flex flex-col gap-4 rounded-2xl bg-white p-5 text-ink sm:flex-row sm:items-center sm:justify-between">
         <p className="text-lg font-semibold leading-snug">
-          The {usd(SITE_PRICE)} site pays for itself in{" "}
-          <span className="whitespace-nowrap text-gain">
-            {paybackDays} {paybackDays === 1 ? "day" : "days"}
-          </span>
-          .
+          {timesOver >= 1.5 ? (
+            <>
+              The {REGULARS.name} is {usd(REGULARS.monthly)} a month. At your numbers it brings back{" "}
+              <span className="whitespace-nowrap text-gain">{usd(gainMonth)} a month</span>.
+            </>
+          ) : (
+            <>
+              Own the site for {usd(SITE_PRICE)}. At your numbers it pays for itself in{" "}
+              <span className="whitespace-nowrap text-gain">
+                {paybackDays} {paybackDays === 1 ? "day" : "days"}
+              </span>
+              .
+            </>
+          )}
         </p>
         <button
           type="button"
@@ -172,7 +188,7 @@ export function ProfitCalculator() {
       <PlatformCompare />
 
       <p className="mt-4 text-xs leading-relaxed text-white/45">
-        This is a guess, not a promise. It assumes those orders move to your site, with about a 3% card fee. Regulars: if 1 in 5 customers join your club and come about 20% more often (the normal number for club members). You pay once to build the site. Care is free the first year, then $39 a month. The club costs a little each month.
+        This is a guess, not a promise. New customers stay on the apps. It counts only repeat orders (65% of sales, the low end of the usual 65-80%) moving to your site, with about a 3% card fee. Regulars: if 1 in 5 customers join your club and come about 20% more often (the normal number for club members). The {REGULARS.name} is {usd(REGULARS.setup)} setup + {usd(REGULARS.monthly)} a month, month to month. Or own the site from {usd(Math.min(...PACKAGES.map((p) => p.price)))} once.
       </p>
     </div>
   );

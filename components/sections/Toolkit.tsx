@@ -29,10 +29,10 @@ const SLIDES: Slide[] = [
   {
     id: "ordering",
     feature: "online_ordering",
-    kicker: "Commission-free ordering",
-    title: "Keep the 30%.",
-    body: "People order on your site. You keep all the money and all your customers. No app in the middle.",
-    money: `At ${s.estimatedOrdersPerDay} orders a day, that's about ${formatUsd(s.monthlySavings)} a month you keep.`,
+    kicker: "Your own ordering",
+    title: "Your regulars order from you, not the app.",
+    body: "Keep the apps for new customers. When they come back, they order on your site. You keep the money and their number.",
+    money: "Every repeat order on your site: $0 to the apps.",
     screen: () => <OrderScreen />,
   },
   {
@@ -249,7 +249,7 @@ export default function Toolkit() {
         ))}
       </div>
       <p className="mx-auto mt-2 max-w-6xl px-5 text-xs text-white/40">
-        These are guesses: {s.estimatedOrdersPerDay} orders a day, {formatUsd(s.avgOrderValue)} each, and a {s.commissionPct}% app fee. Yours will be different.
+        These are guesses: {s.estimatedOrdersPerDay} orders a day, {formatUsd(s.avgOrderValue)} each. Yours will be different.
       </p>
     </section>
   );
