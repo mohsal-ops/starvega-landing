@@ -13,6 +13,7 @@ import { SearchRankings } from "./SearchRankings";
 import { getRankings } from "@/lib/search-console";
 import { Prisma } from "@/generated/prisma";
 import { Suspense } from "react";
+import { placeName } from "@/lib/country";
 
 export const dynamic = "force-dynamic";
 
@@ -224,7 +225,7 @@ export default async function AdminDashboard({
     widget: WIDGET_STEPS.map(([k, label]) => ({ label, c: d.widgetMap.get(k) ?? 0 })),
     channels: d.channels,
     locations: d.locations.map((l) => ({
-      place: [l.city, l.country].filter(Boolean).join(", ") || "Unknown",
+      place: placeName(l.city, l.country) || "Unknown",
       c: l.c,
       lastVisit: l.lastVisit,
     })),
@@ -329,7 +330,7 @@ export default async function AdminDashboard({
               {d.locations.length === 0 && <li className="text-sm text-ink-soft">No data yet.</li>}
               {d.locations.map((l, i) => (
                 <li key={i} className="flex items-center justify-between gap-3 text-sm">
-                  <span className="min-w-0 truncate text-ink">{[l.city, l.country].filter(Boolean).join(", ")}</span>
+                  <span className="min-w-0 truncate text-ink">{placeName(l.city, l.country)}</span>
                   <span className="flex shrink-0 items-center gap-3">
                     <span className="tabular-nums text-ink-soft" title="last visit">{timeAgo(l.lastVisit)}</span>
                     <span className="w-8 text-right tabular-nums text-ink" title="unique visitors">{l.c}</span>

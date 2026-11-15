@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { geolocation } from "@vercel/functions";
 import db from "@/lib/db";
+import { placeName } from "@/lib/country";
 import { sendOwnerMail } from "@/lib/mail";
 import { isPackTier, PACKS_BY_TIER, formatUsd } from "@/lib/pricing";
 import { clientIp, rateLimit } from "@/lib/rateLimit";
@@ -71,7 +72,7 @@ export async function POST(req: NextRequest) {
         `A prospect chose the ${pack.label} plan (${formatUsd(pack.price)}).`,
         contact ? `Contact: ${contact}` : `Contact: (not provided yet)`,
         `Business: ${businessName}`,
-        geo.city || geo.country ? `Location: ${[geo.city, geo.country].filter(Boolean).join(", ")}` : "",
+        geo.city || geo.country ? `Location: ${placeName(geo.city, geo.country)}` : "",
         `Lead: ${lead.id}`,
         ``,
         `They're being sent to checkout now - you'll get the paid confirmation if they complete it.`,

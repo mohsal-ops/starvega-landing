@@ -88,11 +88,25 @@ export function TrendCharts({
         title="Widget conversion rate per day"
         hint="Share of widget-openers who submitted, each day. A bad day shows here."
       >
+        {/* No one opened the form in this range: a flat 0% line would read like a
+            measured result, so say what is actually true instead. */}
+        {!conversion.some((p) => p.opened > 0) ? (
+          <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-line px-6 text-center text-sm text-ink-soft">
+            Nobody opened the form in this range, so there is no rate to show yet.
+          </div>
+        ) : (
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={conversion} margin={{ top: 6, right: 12, bottom: 0, left: -18 }}>
+          <LineChart data={conversion} margin={{ top: 6, right: 12, bottom: 0, left: 0 }}>
             <CartesianGrid stroke="var(--color-line)" strokeDasharray="3 3" vertical={false} />
             <XAxis dataKey="day" tickFormatter={tickLabel} interval={interval} {...axis} />
-            <YAxis allowDecimals={false} width={40} unit="%" domain={[0, "auto"]} {...axis} />
+            <YAxis
+              allowDecimals={false}
+              width={44}
+              unit="%"
+              domain={[0, 100]}
+              ticks={[0, 25, 50, 75, 100]}
+              {...axis}
+            />
             <Tooltip
               {...tooltipStyle()}
               labelFormatter={(l) => tickLabel(String(l))}
@@ -111,6 +125,7 @@ export function TrendCharts({
             />
           </LineChart>
         </ResponsiveContainer>
+        )}
       </ChartCard>
     </div>
   );

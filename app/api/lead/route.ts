@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { geolocation, waitUntil } from "@vercel/functions";
 import db from "@/lib/db";
+import { placeName } from "@/lib/country";
 import { sendOwnerMail } from "@/lib/mail";
 
 // The landing's main conversion: "Get your free mockup". Three fields (name,
@@ -92,7 +93,7 @@ export async function POST(req: NextRequest) {
           `Phone / WhatsApp: ${phone}`,
           `Email: ${email || "-"}`,
           `Design they liked: ${design || "-"}`,
-          `Location: ${[city, geo.country].filter(Boolean).join(", ") || "unknown"}`,
+          `Location: ${placeName(city, geo.country) || "unknown"}`,
           ``,
           `Promised a reply within 24h. Leads inbox: https://www.starvega.site/admin`,
         ].join("\n"),

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import db from "@/lib/db";
+import { placeName } from "@/lib/country";
 
 // 3-hourly digest (triggered by a GitHub Actions schedule - see
 // .github/workflows/digest.yml; Vercel Hobby only allows daily crons).
@@ -100,7 +101,7 @@ export async function GET(req: NextRequest) {
       ...(refs.length ? refs.map((r) => `  ${r.r} - ${r.c}`) : ["  (none)"]),
       ``,
       `Top locations:`,
-      ...(locs.length ? locs.map((l) => `  ${[l.city, l.country].filter(Boolean).join(", ")} - ${l.c}`) : ["  (none)"]),
+      ...(locs.length ? locs.map((l) => `  ${placeName(l.city, l.country)} - ${l.c}`) : ["  (none)"]),
     ];
 
     await sendMail(`Starvega digest: ${visitors} visitors, ${leads.length} leads (3h)`, lines.join("\n"));

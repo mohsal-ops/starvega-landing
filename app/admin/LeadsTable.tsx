@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useConfirm } from "./useConfirm";
 import { timeAgo } from "./format";
+import { placeName } from "@/lib/country";
 
 export type Lead = {
   id: string;
@@ -86,7 +87,7 @@ export function LeadsTable({ leads }: { leads: Lead[] }) {
                   {[
                     l.source === "mockup_form" ? "Mockup request" : l.packTier ? `Chose ${l.packTier}` : "Old preview builder",
                     l.paymentStatus === "paid" ? "PAID" : null,
-                    [l.city, l.country].filter(Boolean).join(", ") || null,
+                    placeName(l.city, l.country) || null,
                     timeAgo(l.createdAt),
                   ]
                     .filter(Boolean)
