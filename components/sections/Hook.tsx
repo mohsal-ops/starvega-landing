@@ -26,13 +26,14 @@ export default function Hook() {
               The apps bring them <span className="text-loss">once</span>.
             </span>
             <span className="block">
-              We bring them <span className="hero-pop text-gain">back</span>.
+              I bring them <span className="hero-pop text-gain">back</span>.
             </span>
           </h1>
 
           <p className="mt-6 max-w-[48ch] text-[18px] leading-[1.5] text-ink-soft">
             A card in every delivery bag turns app customers into <strong className="font-semibold text-ink">regulars who order straight from you</strong>.
-            Then I <strong className="font-semibold text-ink">text them on your slow nights</strong>. Your own site, no commission, all done for you.
+            Then I <strong className="font-semibold text-ink">text them on your slow nights</strong>. Your own site, no commission.{" "}
+            <strong className="font-semibold text-ink">I run the whole thing, so it&apos;s not one more app for you to manage.</strong>
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-gain/30 bg-gain/10 px-4 py-2 text-[15px] font-medium text-gain">
@@ -40,10 +41,24 @@ export default function Hook() {
           </div>
 
           <div className="mt-7 rounded-2xl border border-line bg-paper p-4 sm:p-6">
-            <p className="mb-1 text-[17px] font-semibold tracking-tight text-ink">
-              Get <span className="text-amber-deep">your</span> free bag card + site sample.
+            <p className="text-[17px] font-semibold tracking-tight text-ink">
+              Your free <span className="text-amber-deep">Direct-Orders Kit</span>. 3 things, $0.
             </p>
-            <p className="mb-4 text-sm text-ink-soft">With your logo and menu. I text it to you within 24 hours. No card, no catch.</p>
+            <ul className="mt-2.5 space-y-1.5 text-sm text-ink-soft">
+              <li className="flex gap-2">
+                <span aria-hidden className="mt-0.5 font-bold text-gain">✓</span>
+                <span>A real sample of <strong className="font-medium text-ink">your</strong> ordering site, your logo and menu <span className="text-ink-soft/70">(agencies charge $500+)</span></span>
+              </li>
+              <li className="flex gap-2">
+                <span aria-hidden className="mt-0.5 font-bold text-gain">✓</span>
+                <span>Bag cards designed for you, ready to print <span className="text-ink-soft/70">(designers charge $150+)</span></span>
+              </li>
+              <li className="flex gap-2">
+                <span aria-hidden className="mt-0.5 font-bold text-gain">✓</span>
+                <span>Your commission-loss report: what the apps take you for each month <span className="text-ink-soft/70">(a paid audit, free)</span></span>
+              </li>
+            </ul>
+            <p className="mb-4 mt-3 text-sm text-ink-soft">Made for your restaurant, texted to you in 24 hours. No card, no catch.</p>
             <MockupForm placement="hero" />
           </div>
 

@@ -208,8 +208,8 @@ export default async function Offer() {
 
         <div data-reveal className="mt-12 flex flex-col items-start gap-3 rounded-2xl bg-white p-6 text-ink sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
-            <p className="text-xl font-semibold tracking-tight">Not sure yet? See yours first.</p>
-            <p className="mt-1 text-ink-soft">Free bag card + a sample of your site, with your name and menu. Within 24 hours.</p>
+            <p className="text-xl font-semibold tracking-tight">Not sure yet? Get the free kit.</p>
+            <p className="mt-1 text-ink-soft">A real sample of your site, your bag cards designed, and your monthly commission-loss number. Free, with your name and menu, in 24 hours.</p>
           </div>
           <WidgetCtaButton entryPoint="offer" className="w-full shrink-0 sm:w-auto">
             Get my free mockup

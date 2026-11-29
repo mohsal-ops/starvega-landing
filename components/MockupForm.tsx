@@ -67,11 +67,11 @@ export function MockupForm({ placement, onInk = false }: { placement: EntryPoint
       >
         <p className="text-xl font-semibold tracking-tight">Got it{firstName ? `, ${firstName}` : ""}.</p>
         <p className={`mt-2 leading-relaxed ${onInk ? "text-white/75" : "text-ink-soft"}`}>
-          I&apos;ll build your mockup and message you within 24 hours. Nothing to pay, nothing to sign.
+          I&apos;ll build your free kit, your site sample, bag cards, and commission-loss report, and message you within 24 hours. Nothing to pay, nothing to sign.
         </p>
         <ol className={`mt-4 space-y-1.5 text-sm ${onInk ? "text-white/75" : "text-ink-soft"}`}>
           <li>
-            <span className="font-semibold text-amber">1.</span> I message you with your mockup link
+            <span className="font-semibold text-amber">1.</span> I message you with your kit: your site sample, cards, and loss report
           </li>
           <li>
             <span className="font-semibold text-amber">2.</span> You pick a plan and pay once, only if you love it
