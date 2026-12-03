@@ -9,7 +9,7 @@ import { PACKAGES, CARE_MONTHLY_USD, CARE_FREE_MONTHS, REGULARS } from "@/lib/pr
 // drags their monthly delivery-app sales and picks their DoorDash tier. RED is
 // what the apps take on REPEAT orders (new customers stay on the apps), GREEN is
 // what they keep when those regulars order direct (+ a conservative loyalty
-// estimate), set against the Regulars Engine's monthly price. Every assumption
+// estimate), set against the Regulars System's monthly price. Every assumption
 // is printed under the result.
 
 const CARD_FEE = 0.03; // typical card processing on their own site

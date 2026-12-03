@@ -5,7 +5,7 @@ import { MockupForm } from "@/components/MockupForm";
 import { buildMetadata } from "@/lib/seo";
 import { REGULARS, PACKAGES, formatUsd } from "@/lib/pricing";
 
-// Offer v3 (docs/offer-v3.md in the builder panel): the Regulars Engine. A
+// Offer v3 (docs/offer-v3.md in the builder panel): the Regulars System. A
 // monthly, done-for-you service that turns delivery-app customers into
 // regulars who order direct. Linked from DMs (?utm_source=instagram&utm_medium=dm)
 // and from the home page offer. Only true claims: everything listed here is
@@ -120,9 +120,9 @@ export default function RegularsPage() {
                 </span>
                 <p className="text-sm text-white/60">Founding partner</p>
                 <p className="mt-2 text-4xl font-semibold tracking-tight">{formatUsd(R.foundingMonthly)}<span className="text-lg text-white/60">/mo</span></p>
-                <p className="mt-1 text-sm text-gain-bright">$0 setup · locked for life</p>
+                <p className="mt-1 text-sm text-gain-bright">$0 setup · first month free · locked for life</p>
                 <p className="mt-4 text-[15px] leading-relaxed text-white/70">
-                  Everything in the Regulars Engine. In return: a short video about your results, and ok to share your numbers.
+                  Everything in the Regulars System. In return: a short video about your results, and ok to share your numbers.
                 </p>
                 <Link href="/start?plan=founding" className="mt-5 block rounded-full bg-amber py-3 text-center font-semibold text-ink">Claim a founding spot</Link>
               </div>

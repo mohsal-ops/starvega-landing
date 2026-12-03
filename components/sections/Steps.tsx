@@ -16,7 +16,7 @@ const STEPS: { title: string; blurb: string; you: string[]; me: string[] }[] = [
   {
     title: "Pick a plan",
     blurb: "Two minutes. Card or PayPal. Month to month, or pay once to own it.",
-    you: ["Choose Founding partner, Regulars Engine, or Own it"],
+    you: ["Choose Founding partner, Regulars System, or Own it"],
     me: ["Open your Starvega account", "Everything I do shows up there"],
   },
   {

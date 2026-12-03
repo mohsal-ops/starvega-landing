@@ -30,8 +30,8 @@ export const PLANS: Record<PlanKey, PlanDef> = {
     name: "Founding partner",
     monthlyCents: REGULARS.foundingMonthly * 100,
     setupCents: 0,
-    trialMonths: 0,
-    description: `Regulars Engine, founding partner price (first ${REGULARS.foundingSpots} restaurants, locked for life)`,
+    trialMonths: REGULARS.foundingFreeMonths,
+    description: `Regulars System, founding partner price (first ${REGULARS.foundingSpots} restaurants, locked for life)`,
   },
   regulars: {
     key: "regulars",
@@ -39,7 +39,7 @@ export const PLANS: Record<PlanKey, PlanDef> = {
     monthlyCents: REGULARS.monthly * 100,
     setupCents: REGULARS.setup * 100,
     trialMonths: 0,
-    description: "Regulars Engine: ordering site, bag cards, text club, 2 texts a month, done for you",
+    description: "Regulars System: ordering site, bag cards, text club, 2 texts a month, done for you",
   },
   care: {
     key: "care",

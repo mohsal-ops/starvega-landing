@@ -52,7 +52,7 @@ export default function TermsPage() {
       </section>
 
       <section>
-        <h2>Monthly plans (Founding partner and Regulars Engine)</h2>
+        <h2>Monthly plans (Founding partner and Regulars System)</h2>
         <ul>
           <li>Monthly plans are billed through PayPal by card or PayPal balance, on the same day each month, until you cancel. A setup fee, if your plan has one, is charged with the first month.</li>
           <li>There is no contract. You can cancel any time from your Starvega account (or by emailing us). Billing stops right away; your site and services stay on until the end of the month you already paid for. Months already paid are not refunded, except under the guarantee below.</li>

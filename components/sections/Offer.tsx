@@ -5,7 +5,7 @@ import { PACKAGES, REGULARS, formatUsd } from "@/lib/pricing";
 import { foundingSpotsLeft } from "@/lib/billing";
 
 // SECTION - THE OFFER (offer v3). Three ways in, most done-for-you first:
-// Founding partner (live spots count) -> Regulars Engine -> Own it (one-time
+// Founding partner (live spots count) -> Regulars System -> Own it (one-time
 // packs, opens the existing plan popup). Then the guarantee, a preview of the
 // client dashboard they get, and the honest comparison with Owner.com/Popmenu.
 // The free mockup + bag card stays the no-risk door.
@@ -50,9 +50,9 @@ export default async function Offer() {
             <p className="mt-2 text-5xl font-semibold tracking-tight">
               {formatUsd(R.foundingMonthly)}<span className="text-lg text-white/60">/mo</span>
             </p>
-            <p className="mt-1 text-sm font-medium text-gain-bright">$0 setup · price locked for life</p>
+            <p className="mt-1 text-sm font-medium text-gain-bright">$0 setup · first month free · price locked for life</p>
             <p className="mt-5 flex-1 text-[15px] leading-relaxed text-white/75">
-              Everything in the Regulars Engine for the first {R.foundingSpots} restaurants. In return: a short video once you see results, and ok to share your numbers.
+              Everything in the Regulars System for the first {R.foundingSpots} restaurants. In return: a short video once you see results, and ok to share your numbers.
             </p>
             {spots > 0 ? (
               <Link href="/start?plan=founding" className="mt-6 rounded-full bg-amber py-3.5 text-center font-semibold text-ink transition-colors hover:bg-amber-deep">
@@ -63,7 +63,7 @@ export default async function Offer() {
             )}
           </div>
 
-          {/* Regulars Engine */}
+          {/* Regulars System */}
           <div className="flex flex-col rounded-3xl border border-white/15 bg-white/[0.03] p-6 sm:p-7 w-[84%] shrink-0 snap-center lg:w-auto">
             <p className="text-white/70">{R.name}</p>
             <p className="mt-2 text-5xl font-semibold tracking-tight">

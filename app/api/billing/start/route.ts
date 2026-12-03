@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: "Enter a real email. Your login code goes there." }, { status: 400 });
   if (!restaurantName) return NextResponse.json({ error: "Enter your restaurant's name." }, { status: 400 });
   if (b.plan === "founding" && (await foundingSpotsLeft()) <= 0) {
-    return NextResponse.json({ error: "The founding partner spots are taken. The Regulars Engine plan is still open." }, { status: 409 });
+    return NextResponse.json({ error: "The founding partner spots are taken. The Regulars System plan is still open." }, { status: 409 });
   }
 
   try {

@@ -97,7 +97,7 @@ export function AccountView({
         {demo && (
           <div className="mt-6 rounded-3xl border-2 border-dashed border-amber bg-amber/10 p-5 text-ink">
             <p className="font-semibold">This is a sample account.</p>
-            <p className="text-sm text-ink-soft">It shows what a restaurant on the Regulars Engine sees after two months. The restaurant and numbers are an example.</p>
+            <p className="text-sm text-ink-soft">It shows what a restaurant on the Regulars System sees after two months. The restaurant and numbers are an example.</p>
           </div>
         )}
         {welcome && (

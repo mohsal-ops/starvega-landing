@@ -37,7 +37,7 @@ const ALL_FAQS: Faq[] = [
   },
   {
     q: "What's the difference between the plans?",
-    a: "Founding partner and the Regulars Engine are the same service, done for you: site, bag cards, text club and texts. Founding partner is a lower price for the first 5 restaurants. \"Own it\" is the site and ordering, paid once, and you run it yourself.",
+    a: "Founding partner and the Regulars System are the same service, done for you: site, bag cards, text club and texts. Founding partner is a lower price for the first 5 restaurants. \"Own it\" is the site and ordering, paid once, and you run it yourself.",
   },
   {
     q: "How do I pay, and when?",

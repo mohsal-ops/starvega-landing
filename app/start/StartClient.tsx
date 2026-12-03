@@ -17,7 +17,7 @@ export function StartClient({
   initialPlan: Plan;
   foundingSpots: number;
   paypalClientId: string;
-  prices: { foundingMonthly: number; monthly: number; setup: number; foundingSpotsTotal: number };
+  prices: { foundingMonthly: number; monthly: number; setup: number; foundingSpotsTotal: number; foundingFreeMonths: number };
 }) {
   const [plan, setPlan] = useState<Plan>(initialPlan);
   const [form, setForm] = useState({ ownerName: "", restaurantName: "", email: "", phone: "", city: "" });
@@ -26,7 +26,7 @@ export function StartClient({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  const today = plan === "founding" ? prices.foundingMonthly : prices.setup + prices.monthly;
+  const today = plan === "founding" ? (prices.foundingFreeMonths > 0 ? 0 : prices.foundingMonthly) : prices.setup + prices.monthly;
   const monthly = plan === "founding" ? prices.foundingMonthly : prices.monthly;
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [k]: e.target.value });
 
@@ -66,7 +66,7 @@ export function StartClient({
           <span className="text-sm text-ink-soft">Founding partner</span>
           <span className="mt-1 block text-2xl font-semibold tracking-tight">${prices.foundingMonthly}<span className="text-base text-ink-soft">/mo</span></span>
           <span className="mt-1 block text-xs font-medium text-gain">
-            {foundingSpots > 0 ? `$0 setup · ${foundingSpots} of ${prices.foundingSpotsTotal} spots left` : "All spots taken"}
+            {foundingSpots > 0 ? `$0 setup · first month free · ${foundingSpots} of ${prices.foundingSpotsTotal} spots left` : "All spots taken"}
           </span>
         </button>
         <button
@@ -75,14 +75,14 @@ export function StartClient({
           onClick={() => setPlan("regulars")}
           className={`rounded-2xl border-2 p-4 text-left transition-colors disabled:opacity-60 ${plan === "regulars" ? "border-amber bg-amber/5" : "border-line hover:border-ash"}`}
         >
-          <span className="text-sm text-ink-soft">Regulars Engine</span>
+          <span className="text-sm text-ink-soft">Regulars System</span>
           <span className="mt-1 block text-2xl font-semibold tracking-tight">${prices.monthly}<span className="text-base text-ink-soft">/mo</span></span>
           <span className="mt-1 block text-xs text-ink-soft">${prices.setup} setup · month to month</span>
         </button>
       </div>
       {plan === "founding" && (
         <p className="mt-3 rounded-xl bg-paper p-3 text-sm text-ink-soft">
-          Founding price is locked for life. In return: a short video about your results once you have them, and ok to share your numbers.
+          First month free, then the founding price is locked for life. Cancel anytime. In return: a short video about your results once you have them, and ok to share your numbers.
         </p>
       )}
 
@@ -106,7 +106,7 @@ export function StartClient({
         <div className="mt-6">
           <div className="mb-4 rounded-2xl bg-paper p-4 text-[15px]">
             <div className="flex justify-between"><span className="text-ink-soft">Today</span><span className="font-semibold">${today.toFixed(2)}</span></div>
-            <div className="mt-1 flex justify-between"><span className="text-ink-soft">Then every month</span><span className="font-semibold">${monthly.toFixed(2)}</span></div>
+            <div className="mt-1 flex justify-between"><span className="text-ink-soft">{plan === "founding" && prices.foundingFreeMonths > 0 ? "From day 31, every month" : "Then every month"}</span><span className="font-semibold">${monthly.toFixed(2)}</span></div>
             <p className="mt-2 text-xs text-ink-soft">For {form.restaurantName}. Stop any month from your dashboard.</p>
           </div>
           {!paypalClientId ? (

@@ -5,13 +5,13 @@ import { REGULARS, PACKAGES, formatUsd } from "@/lib/pricing";
 import { StartClient } from "./StartClient";
 
 // /start - the monthly sign-up (offer v3). Pick Founding partner or the
-// Regulars Engine, type the basics, subscribe with PayPal (card or PayPal).
+// Regulars System, type the basics, subscribe with PayPal (card or PayPal).
 // On approval the account is created and they land on /account.
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Start your plan | Starvega",
-  description: "Sign up for the Regulars Engine: your ordering site, bag cards, text club and texts on slow nights, done for you. Month to month.",
+  description: "Sign up for the Regulars System: your ordering site, bag cards, text club and texts on slow nights, done for you. Month to month.",
   robots: { index: false, follow: true },
 };
 
@@ -58,6 +58,7 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
           paypalClientId={process.env.NEXT_PAYPAL_CLIENT_ID || ""}
           prices={{
             foundingMonthly: REGULARS.foundingMonthly,
+            foundingFreeMonths: REGULARS.foundingFreeMonths,
             monthly: REGULARS.monthly,
             setup: REGULARS.setup,
             foundingSpotsTotal: REGULARS.foundingSpots,

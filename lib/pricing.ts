@@ -137,15 +137,17 @@ export function isPackTier(v: unknown): v is PackTier {
 export const BUILD_PRICE_USD = 1999;
 export const BUILD_PRICE_LABEL = formatUsd(BUILD_PRICE_USD); // "$1,999"
 
-// ── Offer v3: the Regulars Engine (monthly, done for you) ────────────────────
+// ── Offer v3: the Regulars System (monthly, done for you) ────────────────────
 // SYNC: vegastar-builder-panel src/lib/offer.ts REGULARS (same numbers). The
 // one-time packs above stay as the "own it" option.
 export const REGULARS = {
-  name: "Regulars Engine",
+  name: "Regulars System",
   setup: 497,
   monthly: 197,
   foundingSpots: 5,
-  foundingMonthly: 97,
+  foundingMonthly: 147,
+  // Founding partners try it free for the first month, then the price starts.
+  foundingFreeMonths: 1,
   guaranteeOrders: 100,
   guaranteeDays: 90,
   textCampaignsPerMonth: 2,

@@ -4,10 +4,10 @@ import { REGULARS } from "@/lib/pricing";
 
 // /account/demo - a public SAMPLE of the client dashboard (no login, no data
 // loading, nothing clickable changes anything). Shows a restaurant two months
-// into the Regulars Engine, so prospects see exactly what they'd get.
+// into the Regulars System, so prospects see exactly what they'd get.
 export const metadata: Metadata = {
   title: "Sample client account | Starvega",
-  description: "What a restaurant on the Regulars Engine sees in its Starvega account: site, plan, guarantee, every text sent, reports and receipts.",
+  description: "What a restaurant on the Regulars System sees in its Starvega account: site, plan, guarantee, every text sent, reports and receipts.",
 };
 
 const ago = (days: number) => new Date(Date.now() - days * 86400_000);
