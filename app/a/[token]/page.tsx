@@ -42,5 +42,5 @@ export default async function PitchPage({ params }: { params: Promise<{ token: s
   const { token } = await params;
   const [p, spots] = await Promise.all([load(token, true), foundingSpotsLeft()]);
   if (!p) notFound();
-  return <PitchView p={p} spots={spots} />;
+  return <PitchView p={p} spots={spots} token={token} />;
 }

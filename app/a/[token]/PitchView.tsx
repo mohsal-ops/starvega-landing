@@ -1,6 +1,7 @@
 import { REGULARS as R } from "@/lib/pricing";
 import { SITE } from "@/lib/site";
 import { PitchPhone } from "./PitchPhone";
+import { PitchTracker } from "./PitchTracker";
 
 // The prospect page's look. Everything is told with THEIR name and THEIR site,
 // so it reads like something made for them (it was), not a sales page.
@@ -27,13 +28,14 @@ const host = (u: string) => {
 
 const START = "/start?plan=founding";
 
-export function PitchView({ p, spots }: { p: Pitch; spots: number }) {
+export function PitchView({ p, spots, token }: { p: Pitch; spots: number; token: string }) {
   const where = [p.city, p.state].filter(Boolean).join(", ");
   const qr = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data=${encodeURIComponent(`${p.siteUrl}/?ref=bag`)}`;
   const founding = spots > 0;
 
   return (
     <main className="min-h-screen overflow-x-clip bg-paper text-ink">
+      <PitchTracker token={token} siteUrl={p.siteUrl} />
       {/* top bar */}
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 pt-5 sm:px-8">
         <a href="/" className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
@@ -46,7 +48,7 @@ export function PitchView({ p, spots }: { p: Pitch; spots: number }) {
       </div>
 
       {/* 1 · HERO: their site, playing */}
-      <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-12 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pt-16">
+      <section data-track-section="Hero: their site" className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-12 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:pt-16">
         <div>
           <div className="mb-6 flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -99,7 +101,7 @@ export function PitchView({ p, spots }: { p: Pitch; spots: number }) {
       </section>
 
       {/* 2 · THE IDEA */}
-      <section className="bg-ink px-5 py-24 text-white sm:px-8">
+      <section data-track-section="The Second Order Rule" className="bg-ink px-5 py-24 text-white sm:px-8">
         <div className="mx-auto max-w-4xl">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber">The Second Order Rule</p>
           <p className="mt-6 text-[clamp(1.8rem,4.4vw,3.1rem)] font-semibold leading-[1.12] tracking-[-0.025em]">
@@ -116,7 +118,7 @@ export function PitchView({ p, spots }: { p: Pitch; spots: number }) {
       </section>
 
       {/* 3 · THE SYSTEM, with their name */}
-      <section className="px-5 py-24 sm:px-8">
+      <section data-track-section="The 4 steps" className="px-5 py-24 sm:px-8">
         <div className="mx-auto max-w-6xl">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber-deep">The Regulars System</p>
           <h2 className="mt-3 max-w-2xl text-[clamp(1.9rem,4.5vw,3rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
@@ -193,7 +195,7 @@ export function PitchView({ p, spots }: { p: Pitch; spots: number }) {
       </section>
 
       {/* 4 · WHAT YOU GET */}
-      <section className="px-5 pb-24 sm:px-8">
+      <section data-track-section="What you get" className="px-5 pb-24 sm:px-8">
         <div className="mx-auto grid max-w-6xl gap-10 rounded-[2.5rem] border border-line bg-bg p-8 sm:p-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber-deep">Done for you</p>
@@ -225,7 +227,7 @@ export function PitchView({ p, spots }: { p: Pitch; spots: number }) {
       </section>
 
       {/* 5 · OFFER */}
-      <section id="offer" className="px-5 pb-24 sm:px-8">
+      <section data-track-section="The offer + price" id="offer" className="px-5 pb-24 sm:px-8">
         <div className="relative mx-auto max-w-3xl overflow-hidden rounded-[2.5rem] bg-ink p-8 text-white sm:p-12">
           <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-40 blur-3xl" style={{ background: "var(--gradient-sphere)" }} />
           <div className="relative">
@@ -282,7 +284,7 @@ export function PitchView({ p, spots }: { p: Pitch; spots: number }) {
       </section>
 
       {/* 6 · FAQ */}
-      <section className="px-5 pb-24 sm:px-8">
+      <section data-track-section="FAQ" className="px-5 pb-24 sm:px-8">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-[clamp(1.6rem,3.6vw,2.3rem)] font-semibold tracking-[-0.025em]">Fair questions</h2>
           <div className="mt-8 divide-y divide-line border-y border-line">
@@ -306,7 +308,7 @@ export function PitchView({ p, spots }: { p: Pitch; spots: number }) {
       </section>
 
       {/* 7 · FROM BEN */}
-      <section className="px-5 pb-32 sm:px-8">
+      <section data-track-section="Note from Ben" className="px-5 pb-32 sm:px-8">
         <div className="mx-auto flex max-w-3xl flex-col items-start gap-6 rounded-[2rem] border border-line bg-bg p-8 sm:flex-row sm:items-center sm:p-10">
           <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-ink text-xl font-semibold text-white">B</span>
           <div className="flex-1">
