@@ -1,6 +1,5 @@
 import { REGULARS as R } from "@/lib/pricing";
 import { SITE } from "@/lib/site";
-import { SHOWCASE } from "@/lib/showcase";
 import { PitchPhone } from "./PitchPhone";
 import { PitchTracker } from "./PitchTracker";
 import { YesButton } from "./YesButton";
@@ -35,6 +34,13 @@ const usd = (n: number) => `$${n % 1 ? n.toFixed(2) : n}`;
 const PAY_NOW = "/start?plan=founding";
 // The app's cut, per offer.ts: "apps take 20-30% of every order".
 const CUT = [0.2, 0.3] as const;
+// Real client sites (same as lib/showcase.ts, which is a client module and
+// can't be read here). Screens: public/showcase/<key>-m.webp.
+const PROOF = [
+  { key: "sj", name: "Southern Jerks", city: "Houston, TX", url: "https://southernjerkshtx.com" },
+  { key: "bases", name: "Bases Burgers", city: "Houston, TX", url: "https://bases-nine.vercel.app" },
+  { key: "doubledip", name: "Double Dip", city: "Washington, DC", url: "https://double-dip.vercel.app" },
+];
 
 export function PitchView({ p, spots, token, dish }: { p: Pitch; spots: number; token: string; dish: Dish | null }) {
   const where = [p.city, p.state].filter(Boolean).join(", ");
@@ -42,7 +48,6 @@ export function PitchView({ p, spots, token, dish }: { p: Pitch; spots: number; 
   const founding = spots > 0;
   const price = dish?.price ?? 30;
   const cut = `${usd(Math.round(price * CUT[0]))}–${usd(Math.round(price * CUT[1]))}`;
-  const proof = SHOWCASE.filter((s) => s.key !== "burnin").slice(0, 3);
 
   return (
     <main className="min-h-screen overflow-x-clip bg-paper pb-24 text-ink sm:pb-0">
@@ -189,7 +194,7 @@ export function PitchView({ p, spots, token, dish }: { p: Pitch; spots: number; 
             Real restaurants already run on it. Open one and order.
           </h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-3">
-            {proof.map((s) => (
+            {PROOF.map((s) => (
               <a
                 key={s.key}
                 href={s.url}
