@@ -6,7 +6,7 @@ import { useEffect } from "react";
 // the builder panel: the open, each section they reach, how far they scroll,
 // every button/link/question they click, taps inside the phone (their own site
 // reports them via postMessage) and time actually spent looking.
-type Ev = { kind: string; label: string; value?: number };
+type Ev = { kind: string; label: string; value?: number; t?: number; ago?: number };
 
 export function PitchTracker({ token, siteUrl }: { token: string; siteUrl: string }) {
   useEffect(() => {
@@ -14,15 +14,17 @@ export function PitchTracker({ token, siteUrl }: { token: string; siteUrl: strin
     let queue: Ev[] = [];
     let active = 0; // seconds with the tab visible
     let lastTime = 0;
-    const push = (e: Ev) => queue.push({ ...e, label: e.label.replace(/\s+/g, " ").trim().slice(0, 120) });
+    const push = (e: Ev) => queue.push({ ...e, t: Date.now(), label: e.label.replace(/\s+/g, " ").replace(/\+$/, "").trim().slice(0, 120) });
 
     const flush = (beacon = false) => {
       if (active !== lastTime) {
-        queue.push({ kind: "time", label: "seconds", value: active });
+        queue.push({ kind: "time", label: "seconds", value: active, t: Date.now() });
         lastTime = active;
       }
       if (!queue.length) return;
-      const body = JSON.stringify({ token, session, events: queue });
+      const now = Date.now();
+      // "ago" lets the panel store each event at the moment it happened.
+      const body = JSON.stringify({ token, session, events: queue.map(({ t, ...e }) => ({ ...e, ago: now - (t ?? now) })) });
       queue = [];
       if (beacon && navigator.sendBeacon) navigator.sendBeacon("/api/pitch-track", new Blob([body], { type: "application/json" }));
       else fetch("/api/pitch-track", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
