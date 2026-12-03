@@ -51,6 +51,8 @@ export default function PreviewHost() {
   }, [view, close]);
 
   if (!view) {
+    // Not on a prospect's private page: there the phone IS the live demo.
+    if (typeof window !== "undefined" && window.location.pathname.startsWith("/a/")) return null;
     return (
       <button
         type="button"
