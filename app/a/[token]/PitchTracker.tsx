@@ -11,6 +11,7 @@ type Ev = { kind: string; label: string; value?: number; t?: number; ago?: numbe
 export function PitchTracker({ token, siteUrl }: { token: string; siteUrl: string }) {
   useEffect(() => {
     const session = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+    sessionStorage.setItem("sv-pitch-session", session);
     let queue: Ev[] = [];
     let active = 0; // seconds with the tab visible
     let lastTime = 0;
@@ -64,7 +65,7 @@ export function PitchTracker({ token, siteUrl }: { token: string; siteUrl: strin
     // Clicks on the page
     const onClick = (e: MouseEvent) => {
       const el = (e.target as HTMLElement).closest<HTMLElement>("a,button,summary,[data-track]");
-      if (!el) return;
+      if (!el || el.hasAttribute("data-notrack")) return; // the yes button logs itself, server-side
       push({ kind: "click", label: el.dataset.track || el.textContent || el.getAttribute("aria-label") || el.tagName });
     };
     document.addEventListener("click", onClick, true);

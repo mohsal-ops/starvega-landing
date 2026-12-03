@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { foundingSpotsLeft } from "@/lib/billing";
-import { PitchView, type Pitch } from "./PitchView";
+import { PitchView, type Pitch, type Dish } from "./PitchView";
 
 // starvega.site/a/<token> - the private page a prospect gets instead of a
 // password: their own site playing in a phone, the Regulars System told with
@@ -29,6 +29,21 @@ async function load(token: string, log: boolean): Promise<Pitch | null> {
   }
 }
 
+// Their own best dish (featured first, with a photo) from the live site's public
+// menu feed, to show the app's cut on a real order of theirs.
+async function topDish(siteUrl: string): Promise<Dish | null> {
+  try {
+    const r = await fetch(`${siteUrl}/api/products`, { next: { revalidate: 3600 } });
+    if (!r.ok) return null;
+    const { products } = (await r.json()) as { products: { name: string; priceInCents: number; image?: string | null; featured?: boolean; isAvailableForPurchase?: boolean }[] };
+    const ok = products.filter((x) => x.isAvailableForPurchase !== false && x.priceInCents >= 800);
+    const pick = ok.find((x) => x.featured && x.image) ?? ok.find((x) => x.image) ?? ok[0];
+    return pick ? { name: pick.name, price: pick.priceInCents / 100, image: pick.image ?? null } : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
   const { token } = await params;
   const p = await load(token, false);
@@ -42,5 +57,6 @@ export default async function PitchPage({ params }: { params: Promise<{ token: s
   const { token } = await params;
   const [p, spots] = await Promise.all([load(token, true), foundingSpotsLeft()]);
   if (!p) notFound();
-  return <PitchView p={p} spots={spots} token={token} />;
+  const dish = await topDish(p.siteUrl);
+  return <PitchView p={p} spots={spots} token={token} dish={dish} />;
 }
