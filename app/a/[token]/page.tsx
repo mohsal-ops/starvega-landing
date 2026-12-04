@@ -49,6 +49,11 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
   const p = await load(token, false);
   return {
     title: p ? `${p.name}: your new website | Starvega` : "Starvega",
+    description: p ? `Your ordering site is ready, with your real menu and photos. Tap to see it live.` : undefined,
+    openGraph: p
+      ? { title: `${p.name}: your ordering site is ready`, description: "Your menu, your photos, orders straight to you. Tap to see it live.", type: "website" }
+      : undefined,
+    twitter: p ? { card: "summary_large_image", title: `${p.name}: your ordering site is ready` } : undefined,
     robots: { index: false, follow: false },
   };
 }
