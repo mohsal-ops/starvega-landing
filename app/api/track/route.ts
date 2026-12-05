@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { geolocation } from "@vercel/functions";
 import db from "@/lib/db";
+import { isBotUA, isMetaDcCity } from "@/lib/bots";
 
 // Fire-and-forget event sink. Reads geo from the request (Vercel injects it),
 // flags returning sessions, writes one PageEvent. Always 200 and swallows errors
@@ -42,11 +43,10 @@ export async function POST(req: NextRequest) {
     // monitors and SEO scanners inflate every metric (and geo-cluster in data
     // centers like Council Bluffs / Ashburn). Drop them at the source so they
     // never reach the analytics DB.
+    // Meta's DM link checkers use a normal Chrome UA from their data centers, so
+    // they're caught by city instead (see lib/bots.ts).
     const ua = req.headers.get("user-agent") || "";
-    if (
-      !ua ||
-      /bot|crawl|spider|slurp|headless|phantom|puppeteer|playwright|lighthouse|pagespeed|monitor|uptime|pingdom|gtmetrix|facebookexternalhit|whatsapp|telegram|slack|discord|twitter|linkedin|embedly|preview|scan|curl|wget|python-requests|axios|node-fetch|go-http|semrush|ahrefs|mj12|dotbot|dataprovider/i.test(ua)
-    ) {
+    if (isBotUA(ua) || isMetaDcCity(geolocation(req).city)) {
       return NextResponse.json({ ok: true, skipped: "bot" });
     }
 

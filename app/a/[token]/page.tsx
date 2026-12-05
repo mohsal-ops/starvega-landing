@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { foundingSpotsLeft } from "@/lib/billing";
 import { PitchView, type Pitch, type Dish } from "./PitchView";
+import { isBotUA, isMetaDcCity } from "@/lib/bots";
 
 // starvega.site/a/<token> - the private page a prospect gets instead of a
 // password: their own site playing in a phone, the Regulars System told with
@@ -16,6 +17,8 @@ async function load(token: string, log: boolean): Promise<Pitch | null> {
   if (!/^[\w-]{8,40}$/.test(token)) return null;
   const h = await headers();
   const qs = new URLSearchParams();
+  // Link-preview fetchers and Meta's DM link checkers aren't the prospect.
+  if (isBotUA(h.get("user-agent")) || isMetaDcCity(h.get("x-vercel-ip-city"))) log = false;
   if (log) {
     qs.set("c", h.get("x-vercel-ip-country") || "");
     const city = h.get("x-vercel-ip-city");
