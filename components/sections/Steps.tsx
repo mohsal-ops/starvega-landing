@@ -10,14 +10,14 @@ const STEPS: { title: string; blurb: string; you: string[]; me: string[] }[] = [
   {
     title: "Get your free bag card + sample",
     blurb: "Fill in 3 boxes. No payment. You see your card and your site before anything else.",
-    you: ["Your name, restaurant, and a number I can text"],
+    you: ["Your name, restaurant, and a number we can text"],
     me: ["Design your bag card with your logo", "Build a sample site with your name and menu", "Text you both within 24h"],
   },
   {
     title: "Pick a plan",
     blurb: "Two minutes. Card or PayPal. Month to month, or pay once to own it.",
     you: ["Choose Founding partner, Regulars System, or Own it"],
-    me: ["Open your Starvega account", "Everything I do shows up there"],
+    me: ["Open your Starvega account", "Everything we do shows up there"],
   },
   {
     title: "Send your basics",
@@ -27,8 +27,8 @@ const STEPS: { title: string; blurb: string; you: string[]; me: string[] }[] = [
   },
   {
     title: "Connect payments",
-    blurb: "Order money goes straight to your own account. I help with every click.",
-    you: ["Connect your Stripe (or I help you make one)", "Your domain, or I help you get one"],
+    blurb: "Order money goes straight to your own account. We help with every click.",
+    you: ["Connect your Stripe (or we help you make one)", "Your domain, or we help you get one"],
     me: ["Wire up ordering, receipts and order alerts", "Set up your text club and bag card code"],
   },
   {
@@ -39,7 +39,7 @@ const STEPS: { title: string; blurb: string; you: string[]; me: string[] }[] = [
   },
   {
     title: "Every month after",
-    blurb: "You run the kitchen. I bring the regulars back.",
+    blurb: "You run the kitchen. We bring the regulars back.",
     you: ["Say ok to each text before it goes out"],
     me: ["Write and send 2 texts a month", "A short report in your account", "Changes whenever you ask"],
   },
@@ -57,7 +57,7 @@ export default function Steps() {
             From free bag card to regulars coming back, in 6 steps.
           </h2>
           <p data-reveal className="mt-4 max-w-md text-lg leading-relaxed text-ink-soft">
-            You send the things only you have. I do the rest.
+            You send the things only you have. We do the rest.
           </p>
           <div data-reveal className="mt-8 flex flex-wrap items-center gap-3">
             <WidgetCtaButton entryPoint="offer">Start with a free mockup</WidgetCtaButton>
@@ -98,7 +98,7 @@ export default function Steps() {
                       </ul>
                     </div>
                     <div>
-                      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-gain">Me</p>
+                      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-gain">Us</p>
                       <ul className="space-y-1.5 text-[15px] text-ink-soft">
                         {s.me.map((x) => (
                           <li key={x} className="flex gap-2">
@@ -123,7 +123,7 @@ export default function Steps() {
                     </ul>
                   </div>
                   <div>
-                    <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-gain">Me</p>
+                    <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-gain">Us</p>
                     <ul className="space-y-1.5 text-[15px] text-ink-soft">
                       {s.me.map((x) => (
                         <li key={x} className="flex gap-2">

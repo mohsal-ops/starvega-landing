@@ -17,7 +17,7 @@ const BEATS = [
   { k: "scan", n: "3", t: "Next time, they scan", d: "The QR opens your own site. Your menu, your photos, your prices." },
   { k: "order", n: "4", t: "They order from you", d: "Pickup or delivery. The money goes to your account. No app cut." },
   { k: "club", n: "5", t: "They join your text club", d: "One tap at checkout. Now you have their number, not the app." },
-  { k: "text", n: "6", t: "Slow Tuesday? I text them", d: "\"Tuesday only: free fries with any order.\" They order again. That's a regular." },
+  { k: "text", n: "6", t: "Slow Tuesday? We text them", d: "\"Tuesday only: free fries with any order.\" They order again. That's a regular." },
 ] as const;
 
 const MS = 3400;

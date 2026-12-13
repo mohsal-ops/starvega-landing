@@ -17,11 +17,11 @@ const INCLUDED = [
   "Your own ordering site + phone app, with your menu and photos",
   "Bag cards for every delivery and takeout bag, designed for you",
   "A text club: sign-up at the counter, tables and checkout",
-  `${R.textCampaignsPerMonth} texts a month to your regulars, written and sent by me`,
+  `${R.textCampaignsPerMonth} texts a month to your regulars, written and sent by us`,
   "Your Google listing fixed so \"Order\" goes to you",
   "A Google review ask after every order",
   "Every order rings your phone and a kitchen screen",
-  "Your own Starvega account: see everything I do, your bills, ask for changes",
+  "Your own Starvega account: see everything we do, your bills, ask for changes",
 ];
 
 export default async function Offer() {
@@ -31,7 +31,7 @@ export default async function Offer() {
       <div id="offer" className="mx-auto w-full max-w-6xl">
         <p data-reveal className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-amber">Plans</p>
         <h2 data-reveal className="max-w-3xl text-[clamp(2rem,6vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.02em]">
-          Pick how much I do for you.
+          Pick how much we do for you.
         </h2>
         <p data-reveal className="mt-4 max-w-2xl text-lg text-white/70">
           Month to month, no contract. Or pay once and run it yourself. No commission on any plan, ever.
@@ -71,7 +71,7 @@ export default async function Offer() {
             </p>
             <p className="mt-1 text-sm text-white/60">{formatUsd(R.setup)} setup · month to month</p>
             <p className="mt-5 flex-1 text-[15px] leading-relaxed text-white/75">
-              Done for you, every month. I bring your app customers back as regulars, and fill your slow nights. With the {R.guaranteeOrders}-order guarantee.
+              Done for you, every month. We bring your app customers back as regulars, and fill your slow nights. With the {R.guaranteeOrders}-order guarantee.
             </p>
             <Link href="/start?plan=regulars" className="mt-6 rounded-full bg-white py-3.5 text-center font-semibold text-ink transition-colors hover:bg-white/90">
               Start the {R.name}
@@ -123,7 +123,7 @@ export default async function Offer() {
                 <div className="mt-1 h-1.5 rounded-full bg-paper"><div className="h-full w-[64%] rounded-full bg-gain" /></div>
               </div>
             </div>
-            <p className="mt-4 text-[12px] font-semibold">What I did for you</p>
+            <p className="mt-4 text-[12px] font-semibold">What we did for you</p>
             <ul className="mt-2 space-y-2 text-[12px]">
               {[
                 ["💬", "Tuesday special texted to your regulars", "Orders it brought back show here"],
@@ -153,7 +153,7 @@ export default async function Offer() {
           <div>
             <h3 className="text-[clamp(1.6rem,4vw,2.4rem)] font-semibold tracking-tight">{R.guaranteeOrders} direct orders in {R.guaranteeDays} days, or it&apos;s free.</h3>
             <p className="mt-3 max-w-2xl text-lg text-white/75">
-              If your site doesn&apos;t bring you {R.guaranteeOrders} direct orders in your first {R.guaranteeDays} days live, I refund your setup and keep working for free until it does.
+              If your site doesn&apos;t bring you {R.guaranteeOrders} direct orders in your first {R.guaranteeDays} days live, we refund your setup and keep working for free until it does.
             </p>
             <p className="mt-2 text-sm text-white/55">Your part: a card in every delivery and takeout bag, the QR on your counter, and an ok on each text within a day.</p>
           </div>
@@ -165,7 +165,7 @@ export default async function Offer() {
           {[
             { n: "Owner.com", m: "$499/mo", w: "You run automatic tools", c: "No bag cards", a: "Support team after launch", us: false },
             { n: "Popmenu", m: "$179 - $499/mo", w: "You run the tools", c: "No bag cards", a: "Support team after launch", us: false },
-            { n: "Starvega", m: `${formatUsd(R.monthly)}/mo`, w: "I write and send your texts", c: "Bag cards, designed for you", a: "Same person, every month", us: true },
+            { n: "Starvega", m: `${formatUsd(R.monthly)}/mo`, w: "We write and send your texts", c: "Bag cards, designed for you", a: "Same team, every month", us: true },
           ].map((r) => (
             <div key={r.n} className={`rounded-2xl border p-4 ${r.us ? "border-gain-bright/50 bg-gain-bright/[0.07]" : "border-white/15"}`}>
               <div className="flex items-baseline justify-between">
@@ -199,7 +199,7 @@ export default async function Offer() {
                 <td className="p-4">Popmenu</td><td className="p-4 tabular-nums">$179 - $499</td><td className="p-4 text-white/60">You (tools)</td><td className="p-4 text-white/60">No</td><td className="p-4 text-white/60">Support team</td>
               </tr>
               <tr className="border-t border-white/10 bg-gain-bright/[0.07]">
-                <td className="p-4 font-semibold">Starvega</td><td className="p-4 font-semibold tabular-nums">{formatUsd(R.monthly)}</td><td className="p-4 font-medium">Me, for you</td><td className="p-4 font-medium">Yes</td><td className="p-4 font-medium">Same person, every month</td>
+                <td className="p-4 font-semibold">Starvega</td><td className="p-4 font-semibold tabular-nums">{formatUsd(R.monthly)}</td><td className="p-4 font-medium">Us, for you</td><td className="p-4 font-medium">Yes</td><td className="p-4 font-medium">Same team, every month</td>
               </tr>
             </tbody>
           </table>

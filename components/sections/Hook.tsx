@@ -27,14 +27,14 @@ export default function Hook() {
               The apps bring them <span className="text-loss">once</span>.
             </span>
             <span className="block">
-              I bring them <span className="hero-pop text-gain">back</span>.
+              We bring them <span className="hero-pop text-gain">back</span>.
             </span>
           </h1>
 
           <p className="mt-6 max-w-[48ch] text-[18px] leading-[1.5] text-ink-soft">
             A card in every delivery bag turns app customers into <strong className="font-semibold text-ink">regulars who order straight from you</strong>.
-            Then I <strong className="font-semibold text-ink">text them on your slow nights</strong>. Your own site, no commission.{" "}
-            <strong className="font-semibold text-ink">I run the whole thing, so it&apos;s not one more app for you to manage.</strong>
+            Then we <strong className="font-semibold text-ink">text them on your slow nights</strong>. Your own site, no commission.{" "}
+            <strong className="font-semibold text-ink">We run the whole thing, so it&apos;s not one more app for you to manage.</strong>
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-gain/30 bg-gain/10 px-4 py-2 text-[15px] font-medium text-gain">

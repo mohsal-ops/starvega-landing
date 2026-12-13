@@ -74,7 +74,7 @@ export function PackModalHost() {
             onClick={openContactMenu}
             className="font-semibold text-ink underline decoration-amber decoration-2 underline-offset-4 hover:text-amber"
           >
-            Message me and I&apos;ll help you pick
+            Message us and weMessage me and I&apos;ll help you pickapos;ll help you pick
           </button>
         </p>
       </div>

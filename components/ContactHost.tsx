@@ -101,13 +101,13 @@ export function ContactHost() {
 
               <p className="relative mb-2 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amber">
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-amber" />
-                Apply to work with me
+                Apply to work with us
               </p>
               <h3 className="relative text-xl font-semibold tracking-[-0.01em] text-ink">
-                Tell me about your spot.
+                Tell us about your spot.
               </h3>
               <p className="relative mt-2 text-sm leading-relaxed text-ink-soft">
-                I take on a handful of spots at a time. The message is already written for you.
+                We take on a handful of spots at a time. The message is already written for you.
               </p>
 
               <div className="relative mt-5 space-y-2.5">
@@ -116,7 +116,7 @@ export function ContactHost() {
                   index={0}
                   onClick={onInstagram}
                   icon={<InstagramIcon className="h-5 w-5" />}
-                  title="Message me on Instagram"
+                  title="Message us on Instagram"
                   sub={copied ? "Copied. Paste & send ✓" : "Ready message, opens your DM"}
                   highlight={copied}
                 />
@@ -126,7 +126,7 @@ export function ContactHost() {
                   href={emailComposeUrl()}
                   onClick={() => track("text_cta_clicked")}
                   icon={<MailIcon className="h-5 w-5" />}
-                  title="Email me"
+                  title="Email us"
                   sub="Opens a ready-to-send email"
                 />
               </div>

@@ -25,7 +25,7 @@ export default function Footer() {
           arrow="→"
           className="text-sm font-medium text-ink"
         >
-          Message me on Instagram
+          Message us on Instagram
         </ArrowLink>
 
         <p className="text-xs text-ink-soft">
