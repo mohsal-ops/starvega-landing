@@ -252,7 +252,7 @@ function Scene({ k }: { k: (typeof BEATS)[number]["k"] }) {
  *  bars on top, the scene in the middle (scaled to the space), the step's
  *  words right under it. Tap right/left or swipe to move, press and hold to
  *  pause. Nothing to scroll back and forth for. */
-function StoryCard({ i, setI, playing, setHeld }: { i: number; setI: (n: number) => void; playing: boolean; setHeld: (v: boolean) => void }) {
+function StoryCard({ i, setI, playing, setHeld, size = "h-[min(640px,calc(100svh-170px))] min-h-[470px]" }: { i: number; setI: (n: number) => void; playing: boolean; setHeld: (v: boolean) => void; size?: string }) {
   const stage = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.8);
   const start = useRef<{ x: number; y: number; t: number } | null>(null);
@@ -274,7 +274,7 @@ function StoryCard({ i, setI, playing, setHeld }: { i: number; setI: (n: number)
   return (
     <div
       data-no-sticky
-      className="relative flex h-[min(640px,calc(100svh-170px))] min-h-[470px] select-none flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_-30px_rgba(0,0,0,0.45)] ring-1 ring-black/5"
+      className={`relative flex ${size} select-none flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_-30px_rgba(0,0,0,0.45)] ring-1 ring-black/5`}
       onPointerDown={(e) => {
         start.current = { x: e.clientX, y: e.clientY, t: Date.now() };
         setHeld(true);
@@ -441,5 +441,29 @@ export default function RegularsLoop() {
         </div>
       </div>
     </section>
+  );
+}
+
+// The same story as a self-playing card for the hero (first screen), where most
+// visitors stop: it shows how the system makes them money before any scroll.
+export function HeroLoop({ className = "" }: { className?: string }) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.3 });
+  const [i, setI] = useState(0);
+  const [held, setHeld] = useState(false);
+  const playing = inView && !held && !reduce;
+
+  useEffect(() => {
+    if (!playing) return;
+    const t = setTimeout(() => setI((x) => (x + 1) % BEATS.length), MS);
+    return () => clearTimeout(t);
+  }, [i, playing]);
+
+  return (
+    <div ref={ref} className={className}>
+      <p className="mb-3 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-amber-deep">How it works, in 30 seconds</p>
+      <StoryCard i={i} setI={setI} playing={playing} setHeld={setHeld} size="h-[470px] sm:h-[560px]" />
+    </div>
   );
 }

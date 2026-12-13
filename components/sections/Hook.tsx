@@ -1,12 +1,13 @@
 import { MockupForm } from "@/components/MockupForm";
-import { PreviewLink } from "@/components/PreviewWindow";
-import { Showcase, ShowcaseStrip } from "@/components/Showcase";
+import { HeroLoop } from "@/components/sections/RegularsLoop";
 import { REGULARS } from "@/lib/pricing";
 
 // SECTION 1 - HERO (offer v3: regulars, not commission). Most real visitors never scroll past this screen, so the
 // whole pitch AND the ask live here: headline, the two-part promise (orders
 // without commission + regulars who come back), the 3-field mockup form, and four real client
-// sites (one per design) cycling beside it. Server-rendered and paint-ready: no scroll/JS
+// sites (one per design) cycling beside it. 2026-12-13: the right side is now the
+// 30-second "how it makes you money" story; the real client designs moved to the
+// Designs strip right under the hero (Roast Room verdict). Server-rendered and paint-ready: no scroll/JS
 // reveals gate the headline, so it is the fast LCP element.
 export default function Hook() {
   return (
@@ -17,7 +18,7 @@ export default function Hook() {
         style={{ backgroundImage: "var(--gradient-sphere)" }}
       />
 
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+      <div className="mx-auto grid w-full max-w-6xl items-start gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
         <div>
           <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.22em] text-ink-soft">For restaurants on DoorDash, Uber Eats &amp; Grubhub</p>
 
@@ -39,6 +40,11 @@ export default function Hook() {
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-gain/30 bg-gain/10 px-4 py-2 text-[15px] font-medium text-gain">
             <span aria-hidden>✓</span> {REGULARS.guaranteeOrders} direct orders in {REGULARS.guaranteeDays} days, or you don&apos;t pay
           </div>
+          <p className="mt-3 text-[15px] text-ink-soft">
+            Founding price: <strong className="font-semibold text-ink">$0 setup</strong>, <strong className="font-semibold text-ink">first month free</strong>, then ${REGULARS.foundingMonthly}/month. Cancel anytime.
+          </p>
+
+          <HeroLoop className="mt-8 lg:hidden" />
 
           <div className="mt-7 rounded-2xl border border-line bg-paper p-4 sm:p-6">
             <p className="text-[17px] font-semibold tracking-tight text-ink">
@@ -62,15 +68,10 @@ export default function Hook() {
             <MockupForm placement="hero" />
           </div>
 
-          <ShowcaseStrip className="mt-8 lg:hidden" />
-          <PreviewLink className="mt-2 lg:hidden" />
         </div>
 
-        <div className="hidden lg:block">
-          <Showcase />
-          <p className="mt-4 text-center text-sm text-ink-soft">
-            Real restaurants, live now. Same system, 5 designs. Yours can wear any of them.
-          </p>
+        <div className="hidden lg:sticky lg:top-24 lg:block">
+          <HeroLoop />
         </div>
       </div>
     </section>

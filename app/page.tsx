@@ -1,6 +1,6 @@
 import Hook from "@/components/sections/Hook";
 import Problem from "@/components/sections/Problem";
-import RegularsLoop from "@/components/sections/RegularsLoop";
+import Designs from "@/components/sections/Designs";
 import Proof from "@/components/sections/Proof";
 import Loyalty from "@/components/sections/Loyalty";
 import Toolkit from "@/components/sections/Toolkit";
@@ -29,7 +29,7 @@ export default function Home() {
   return (
     <main>
       <Hook />
-      <RegularsLoop />
+      <Designs />
       <Problem />
       <Proof />
       <Toolkit />
