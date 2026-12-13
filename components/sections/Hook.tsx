@@ -1,6 +1,6 @@
 import { MockupForm } from "@/components/MockupForm";
 import { HeroLoop } from "@/components/sections/RegularsLoop";
-import { REGULARS } from "@/lib/pricing";
+import { GUARANTEE, REGULARS } from "@/lib/pricing";
 
 // SECTION 1 - HERO (offer v3: regulars, not commission). Most real visitors never scroll past this screen, so the
 // whole pitch AND the ask live here: headline, the two-part promise (orders
@@ -32,13 +32,13 @@ export default function Hook() {
           </h1>
 
           <p className="mt-6 max-w-[48ch] text-[18px] leading-[1.5] text-ink-soft">
-            A card in every delivery bag turns app customers into <strong className="font-semibold text-ink">regulars who order straight from you</strong>.
+            A card in every delivery bag and on every table turns customers into <strong className="font-semibold text-ink">regulars who order straight from you</strong>.
             Then we <strong className="font-semibold text-ink">text them on your slow nights</strong>. Your own site, no commission.{" "}
             <strong className="font-semibold text-ink">We run the whole thing, so it&apos;s not one more app for you to manage.</strong>
           </p>
 
           <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-gain/30 bg-gain/10 px-4 py-2 text-[15px] font-medium text-gain">
-            <span aria-hidden>✓</span> {REGULARS.guaranteeOrders} direct orders in {REGULARS.guaranteeDays} days, or you don&apos;t pay
+            <span aria-hidden>✓</span> {GUARANTEE.short}
           </div>
           <p className="mt-3 text-[15px] text-ink-soft">
             Founding price: <strong className="font-semibold text-ink">$0 setup</strong>, <strong className="font-semibold text-ink">first month free</strong>, then ${REGULARS.foundingMonthly}/month. Cancel anytime.
@@ -48,7 +48,7 @@ export default function Hook() {
 
           <div className="mt-7 rounded-2xl border border-line bg-paper p-4 sm:p-6">
             <p className="text-[17px] font-semibold tracking-tight text-ink">
-              Your free <span className="text-amber-deep">Direct-Orders Kit</span>. 3 things, $0.
+              Your free <span className="text-amber-deep">kit</span>. 3 things, $0.
             </p>
             <ul className="mt-2.5 space-y-1.5 text-sm text-ink-soft">
               <li className="flex gap-2">
@@ -57,7 +57,7 @@ export default function Hook() {
               </li>
               <li className="flex gap-2">
                 <span aria-hidden className="mt-0.5 font-bold text-gain">✓</span>
-                <span>Bag cards designed for you, ready to print <span className="text-ink-soft/70">(designers charge $150+)</span></span>
+                <span>Bag cards and table cards designed for you, ready to print <span className="text-ink-soft/70">(designers charge $150+)</span></span>
               </li>
               <li className="flex gap-2">
                 <span aria-hidden className="mt-0.5 font-bold text-gain">✓</span>

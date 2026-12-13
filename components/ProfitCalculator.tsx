@@ -71,7 +71,7 @@ export function ProfitCalculator() {
   const keptMonth = repeat * (rate / 100 - CARD_FEE);
   const loyaltyMonth = sales * LOYALTY_JOIN * LOYALTY_LIFT;
   const gainMonth = keptMonth + loyaltyMonth;
-  const timesOver = gainMonth / REGULARS.monthly;
+  const timesOver = gainMonth / REGULARS.foundingMonthly;
   const paybackDays = Math.max(1, Math.ceil(SITE_PRICE / (gainMonth / 30)));
 
   const tLost = useTween(lostMonth);
@@ -163,7 +163,7 @@ export function ProfitCalculator() {
         <p className="text-lg font-semibold leading-snug">
           {timesOver >= 1.5 ? (
             <>
-              The {REGULARS.name} is {usd(REGULARS.monthly)} a month. At your numbers it brings back{" "}
+              The {REGULARS.name} is {usd(REGULARS.foundingMonthly)} a month (founding price). At your numbers it brings back{" "}
               <span className="whitespace-nowrap text-gain">{usd(gainMonth)} a month</span>.
             </>
           ) : (
@@ -188,7 +188,7 @@ export function ProfitCalculator() {
       <PlatformCompare />
 
       <p className="mt-4 text-xs leading-relaxed text-white/45">
-        This is a guess, not a promise. New customers stay on the apps. It counts only repeat orders (65% of sales, the low end of the usual 65-80%) moving to your site, with about a 3% card fee. Regulars: if 1 in 5 customers join your club and come about 20% more often (the normal number for club members). The {REGULARS.name} is {usd(REGULARS.setup)} setup + {usd(REGULARS.monthly)} a month, month to month. Or own the site from {usd(Math.min(...PACKAGES.map((p) => p.price)))} once.
+        This is a guess, not a promise. New customers stay on the apps. It counts only repeat orders (65% of sales, the low end of the usual 65-80%) moving to your site, with about a 3% card fee. Regulars: if 1 in 5 customers join your club and come about 20% more often (the normal number for club members). Founding price: $0 setup, first month free, then {usd(REGULARS.foundingMonthly)} a month, month to month. Or own the site from {usd(Math.min(...PACKAGES.map((p) => p.price)))} once.
       </p>
     </div>
   );

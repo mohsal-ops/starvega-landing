@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { foundingSpotsLeft } from "@/lib/billing";
-import { REGULARS, PACKAGES, formatUsd } from "@/lib/pricing";
+import { GUARANTEE, REGULARS, PACKAGES, formatUsd } from "@/lib/pricing";
 import { StartClient } from "./StartClient";
 
 // /start - the monthly sign-up (offer v3). Pick Founding partner or the
@@ -32,7 +32,7 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
           <ul className="mt-8 space-y-4 text-[16px] leading-snug text-ink">
             {[
               ["Month to month", "No contract. Stop any month from your dashboard."],
-              [`${REGULARS.guaranteeOrders} orders or it's free`, `${REGULARS.guaranteeOrders} direct orders in your first ${REGULARS.guaranteeDays} days, or your setup comes back and I keep working free.`],
+              [`${REGULARS.guaranteeOrders} orders or every fee back`, GUARANTEE.detail],
               ["One person, start to finish", "I build it, I run it, and I answer you. You won't get passed around."],
               ["Your own account", "See your site, what I did each month, your bills, and ask for changes."],
             ].map(([t, d]) => (

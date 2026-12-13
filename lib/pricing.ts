@@ -153,6 +153,16 @@ export const REGULARS = {
   textCampaignsPerMonth: 2,
 } as const;
 
+// ONE guarantee, worded the same on every page (2026-12-13, Roast Room +
+// offer formula: niche -> result -> number + deadline -> no work -> no risk).
+// "Every fee back" = setup (if any) + monthly fees paid in the window.
+export const GUARANTEE = {
+  short: `${REGULARS.guaranteeOrders} direct orders in ${REGULARS.guaranteeDays} days, or every fee back`,
+  headline: `${REGULARS.guaranteeOrders} direct orders in ${REGULARS.guaranteeDays} days, or every fee back.`,
+  offer: `We get your restaurant ${REGULARS.guaranteeOrders} direct orders in ${REGULARS.guaranteeDays} days, without you touching marketing, or every fee back and we keep working free.`,
+  detail: `If your site doesn't bring you ${REGULARS.guaranteeOrders} direct orders in your first ${REGULARS.guaranteeDays} days live, we give back every fee you paid and keep working free until it does.`,
+} as const;
+
 // Same default savings inputs as outreach.ts DEFAULTS.savings.
 const SAVINGS = {
   estimatedOrdersPerDay: 20,

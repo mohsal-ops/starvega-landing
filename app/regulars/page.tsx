@@ -3,7 +3,7 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import { MockupForm } from "@/components/MockupForm";
 import { buildMetadata } from "@/lib/seo";
-import { REGULARS, PACKAGES, formatUsd } from "@/lib/pricing";
+import { GUARANTEE, REGULARS, PACKAGES, formatUsd } from "@/lib/pricing";
 
 // Offer v3 (docs/offer-v3.md in the builder panel): the Regulars System. A
 // monthly, done-for-you service that turns delivery-app customers into
@@ -16,7 +16,7 @@ const lowestPack = Math.min(...PACKAGES.map((p) => p.price));
 
 export const metadata: Metadata = buildMetadata({
   title: `${R.name}: your regulars, ordering straight from you | Starvega`,
-  description: `Done-for-you direct orders for independent restaurants: a card in every delivery bag, a text club, ${R.textCampaignsPerMonth} text campaigns a month written for you. ${R.guaranteeOrders} direct orders in ${R.guaranteeDays} days or you don't pay.`,
+  description: `Done-for-you direct orders for independent restaurants: a card in every delivery bag, a text club, ${R.textCampaignsPerMonth} text campaigns a month written for you. ${GUARANTEE.short}.`,
   path: "/regulars",
 });
 
@@ -65,7 +65,7 @@ export default function RegularsPage() {
               </p>
               <div className="mt-7 inline-flex items-center gap-3 rounded-full border border-gain/30 bg-gain/10 px-4 py-2 text-[15px] font-medium text-gain">
                 <span aria-hidden>✓</span>
-                {R.guaranteeOrders} direct orders in {R.guaranteeDays} days, or you don&apos;t pay
+                {GUARANTEE.short}
               </div>
             </div>
             <div className="rounded-2xl border border-line bg-paper p-6">
@@ -151,11 +151,10 @@ export default function RegularsPage() {
           <div className="mx-auto w-full max-w-3xl rounded-3xl border-2 border-gain bg-gain/5 p-8 sm:p-10">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-gain">The guarantee</p>
             <h2 className="mt-3 text-[clamp(1.7rem,4.5vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
-              {R.guaranteeOrders} orders or it&apos;s free.
+              {GUARANTEE.headline}
             </h2>
             <p className="mt-4 text-[18px] leading-[1.55] text-ink">
-              If your site doesn&apos;t bring you {R.guaranteeOrders} direct orders in your first {R.guaranteeDays} days,
-              I refund your setup and keep working for free until it does.
+              {GUARANTEE.detail}
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
               Your part: a card in every delivery and takeout bag, the QR on your counter or tables, and an ok on each

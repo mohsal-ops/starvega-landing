@@ -67,7 +67,7 @@ export function MockupForm({ placement, onInk = false }: { placement: EntryPoint
       >
         <p className="text-xl font-semibold tracking-tight">Got it{firstName ? `, ${firstName}` : ""}.</p>
         <p className={`mt-2 leading-relaxed ${onInk ? "text-white/75" : "text-ink-soft"}`}>
-          We&apos;ll build your free kit, your site sample, bag cards, and commission-loss report, and message you within 24 hours. Nothing to pay, nothing to sign.
+          We&apos;ll build your free kit, your site sample, bag and table cards, and commission-loss report, and message you within 24 hours. Nothing to pay, nothing to sign.
         </p>
         <ol className={`mt-4 space-y-1.5 text-sm ${onInk ? "text-white/75" : "text-ink-soft"}`}>
           <li>

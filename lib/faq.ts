@@ -25,11 +25,11 @@ const ALL_FAQS: Faq[] = [
   },
   {
     q: "What exactly do you do every month?",
-    a: "I write and send 2 texts a month to your club, like a slow-night special or a birthday treat. You say ok first. I fix things you ask for, keep your site running, and post a short report in your account.",
+    a: "We write and send 2 texts a month to your club, like a slow-night special. Birthday texts, a reminder before a reward runs out, and a bring-a-friend offer go out on their own. You say ok first. We fix things you ask for, keep your site running, and post a short report in your account.",
   },
   {
     q: "How does the 100-order guarantee work?",
-    a: "From the day your site goes live, you have 90 days. If your site doesn't bring you 100 direct orders, I refund your setup and keep working for free until it does. Your part: a card in every bag, the QR on your counter, and an ok on each text within a day.",
+    a: "From the day your site goes live, you have 90 days. If your site doesn't bring you 100 direct orders, we give back every fee you paid and keep working free until it does. Your part: a card in every bag, the cards on your tables, and an ok on each text within a day.",
   },
   {
     q: "Is there a contract?",
@@ -37,7 +37,7 @@ const ALL_FAQS: Faq[] = [
   },
   {
     q: "What's the difference between the plans?",
-    a: "Founding partner and the Regulars System are the same service, done for you: site, bag cards, text club and texts. Founding partner is a lower price for the first 5 restaurants. \"Own it\" is the site and ordering, paid once, and you run it yourself.",
+    a: "Founding partner and the Regulars System are the same service, done for you: site, bag and table cards, text club and texts. Founding partner is a lower price for the first 5 restaurants. \"Own it\" is the site and ordering, paid once, and you run it yourself.",
   },
   {
     q: "How do I pay, and when?",

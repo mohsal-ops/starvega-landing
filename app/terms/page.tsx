@@ -65,8 +65,8 @@ export default function TermsPage() {
       <section>
         <h2>The {REGULARS.guaranteeOrders}-order guarantee</h2>
         <ul>
-          <li>If your site does not bring you {REGULARS.guaranteeOrders} paid direct orders within {REGULARS.guaranteeDays} days of going live, we refund your setup fee and keep providing the service at no monthly charge until it does.</li>
-          <li>It applies while you: put a bag card in every delivery and takeout bag, keep the QR code on your counter or tables, and approve or reply to each text campaign within 24 hours. A direct order is a paid order placed on your own Starvega site.</li>
+          <li>If your site does not bring you {REGULARS.guaranteeOrders} paid direct orders within {REGULARS.guaranteeDays} days of going live, we refund every fee you paid for the service in that period (setup, if any, and monthly fees) and keep providing the service at no monthly charge until it does.</li>
+          <li>It applies while you: put a bag card in every delivery and takeout bag, keep the table cards or QR code on your tables or counter, and approve or reply to each text campaign within 24 hours. A direct order is a paid order placed on your own Starvega site.</li>
           <li>To use it, message us within 14 days after the {REGULARS.guaranteeDays} days end. Your order count is the one shown in your restaurant&apos;s order dashboard.</li>
         </ul>
       </section>

@@ -183,7 +183,7 @@ export function AccountView({
               {account.directOrders >= REGULARS.guaranteeOrders
                 ? "Done! You hit the goal."
                 : guaranteeDaysLeft != null
-                  ? `${guaranteeDaysLeft} days left. If we miss it, your setup comes back and I keep working free.`
+                  ? `${guaranteeDaysLeft} days left. If we miss it, every fee you paid comes back and we keep working free.`
                   : `The ${REGULARS.guaranteeDays} days start the day your site goes live.`}
             </p>
             {account.bagCardCode && (

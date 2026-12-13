@@ -1,4 +1,4 @@
-import { REGULARS as R } from "@/lib/pricing";
+import { GUARANTEE, REGULARS as R } from "@/lib/pricing";
 import { SITE } from "@/lib/site";
 import { PitchPhone } from "./PitchPhone";
 import { PitchTracker } from "./PitchTracker";
@@ -158,7 +158,7 @@ export function PitchView({ p, spots, token, dish }: { p: Pitch; spots: number; 
               </div>
               <p className="mt-2 text-[11px] text-white/45">Real QR: scan it.</p>
             </Step>
-            <Step n="02" title="Collect" text="They join your text club in one tap: at checkout, the counter, the tables.">
+            <Step n="02" title="Collect" text="A card on every table too: guests scan, get a free item next visit, and join your text club.">
               <div className="rounded-xl bg-white p-3 text-ink">
                 <p className="text-[13px] font-semibold">Join the {p.name} club</p>
                 <div className="mt-2 rounded-lg bg-ink py-1.5 text-center text-[12px] font-semibold text-white">I&apos;m in</div>
@@ -222,9 +222,9 @@ export function PitchView({ p, spots, token, dish }: { p: Pitch; spots: number; 
             <div className="rounded-[1.75rem] border-2 border-gain bg-gain/5 p-7">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-gain">The guarantee</p>
               <p className="mt-2 text-[22px] font-semibold leading-snug">
-                {R.guaranteeOrders} direct orders in your first {R.guaranteeDays} days, or you don&apos;t pay.
+                {GUARANTEE.headline}
               </p>
-              <p className="mt-2 text-[14px] text-ink-soft">Your part: the card in every bag, the QR on the counter, an ok on each text.</p>
+              <p className="mt-2 text-[14px] text-ink-soft">Your part: the card in every bag, the cards on your tables, an ok on each text. We do the marketing.</p>
             </div>
             <div className="flex items-center gap-4 rounded-[1.75rem] border border-line bg-bg p-7">
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-ink text-xl font-semibold text-white">B</span>
@@ -293,7 +293,7 @@ export function PitchView({ p, spots, token, dish }: { p: Pitch; spots: number; 
               )}
             </div>
             <p className="mt-5 text-[14px] text-white/55">
-              Includes: this site and your dashboard, bag cards, your text club, {R.textCampaignsPerMonth} texts a month,
+              Includes: this site and your dashboard, bag and table cards, your text club, {R.textCampaignsPerMonth} texts a month, birthday and reward reminders, a bring-a-friend offer,
               your Google order button, hosting and changes. No commission, cancel any time.
             </p>
 
@@ -315,7 +315,7 @@ export function PitchView({ p, spots, token, dish }: { p: Pitch; spots: number; 
             {[
               ["Do I have to leave DoorDash or Uber Eats?", "No. Keep them for new customers. The bag card makes their next order come to you."],
               ["Is the site really mine?", "Yes. It's already built with your menu, you get your own login, and it stays yours."],
-              ["What do I have to do?", "Put a card in every bag, keep the QR on the counter, and say ok to each text."],
+              ["What do I have to do?", "Put a card in every bag, keep the cards on your tables, and say ok to each text."],
               ["Can I stop?", "Any month, from your dashboard. No contract."],
             ].map(([q, a]) => (
               <details key={q} className="group py-5">

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChoosePlanButton } from "@/components/packs/ChoosePlanButton";
 import { WidgetCtaButton } from "@/components/WidgetCta";
-import { PACKAGES, REGULARS, formatUsd } from "@/lib/pricing";
+import { GUARANTEE, PACKAGES, REGULARS, formatUsd } from "@/lib/pricing";
 import { foundingSpotsLeft } from "@/lib/billing";
 
 // SECTION - THE OFFER (offer v3). Three ways in, most done-for-you first:
@@ -16,8 +16,10 @@ const lowest = Math.min(...PACKAGES.map((p) => p.price));
 const INCLUDED = [
   "Your own ordering site + phone app, with your menu and photos",
   "Bag cards for every delivery and takeout bag, designed for you",
+  "Table cards: guests scan, get a free item on their next visit, and join your club",
   "A text club: sign-up at the counter, tables and checkout",
   `${R.textCampaignsPerMonth} texts a month to your regulars, written and sent by us`,
+  "Birthday texts, a \"your reward runs out soon\" reminder, and a bring-a-friend offer",
   "Your Google listing fixed so \"Order\" goes to you",
   "A Google review ask after every order",
   "Every order rings your phone and a kitchen screen",
@@ -71,7 +73,7 @@ export default async function Offer() {
             </p>
             <p className="mt-1 text-sm text-white/60">{formatUsd(R.setup)} setup · month to month</p>
             <p className="mt-5 flex-1 text-[15px] leading-relaxed text-white/75">
-              Done for you, every month. We bring your app customers back as regulars, and fill your slow nights. With the {R.guaranteeOrders}-order guarantee.
+              The full price after the {R.foundingSpots} founding spots. Same service: we bring your customers back as regulars and fill your slow nights. Same guarantee.
             </p>
             <Link href="/start?plan=regulars" className="mt-6 rounded-full bg-white py-3.5 text-center font-semibold text-ink transition-colors hover:bg-white/90">
               Start the {R.name}
@@ -151,11 +153,11 @@ export default async function Offer() {
             <span className="text-3xl font-bold leading-none">{R.guaranteeOrders}<span className="block text-xs font-medium uppercase tracking-wider text-white/70">orders</span></span>
           </div>
           <div>
-            <h3 className="text-[clamp(1.6rem,4vw,2.4rem)] font-semibold tracking-tight">{R.guaranteeOrders} direct orders in {R.guaranteeDays} days, or it&apos;s free.</h3>
+            <h3 className="text-[clamp(1.6rem,4vw,2.4rem)] font-semibold tracking-tight">{GUARANTEE.headline}</h3>
             <p className="mt-3 max-w-2xl text-lg text-white/75">
-              If your site doesn&apos;t bring you {R.guaranteeOrders} direct orders in your first {R.guaranteeDays} days live, we refund your setup and keep working for free until it does.
+              {GUARANTEE.detail}
             </p>
-            <p className="mt-2 text-sm text-white/55">Your part: a card in every delivery and takeout bag, the QR on your counter, and an ok on each text within a day.</p>
+            <p className="mt-2 text-sm text-white/55">Your part: a card in every delivery and takeout bag, the cards on your tables, and an ok on each text within a day.</p>
           </div>
         </div>
 
@@ -165,7 +167,7 @@ export default async function Offer() {
           {[
             { n: "Owner.com", m: "$499/mo", w: "You run automatic tools", c: "No bag cards", a: "Support team after launch", us: false },
             { n: "Popmenu", m: "$179 - $499/mo", w: "You run the tools", c: "No bag cards", a: "Support team after launch", us: false },
-            { n: "Starvega", m: `${formatUsd(R.monthly)}/mo`, w: "We write and send your texts", c: "Bag cards, designed for you", a: "Same team, every month", us: true },
+            { n: "Starvega", m: `${formatUsd(R.monthly)}/mo`, w: "We write and send your texts", c: "Bag + table cards, designed for you", a: "Same team, every month", us: true },
           ].map((r) => (
             <div key={r.n} className={`rounded-2xl border p-4 ${r.us ? "border-gain-bright/50 bg-gain-bright/[0.07]" : "border-white/15"}`}>
               <div className="flex items-baseline justify-between">

@@ -7,7 +7,7 @@ import { SITE } from "./site";
 
 const TITLE = "Restaurant websites with zero-commission online ordering | Starvega";
 const DESCRIPTION =
-  "Turn DoorDash and Uber Eats customers into regulars who order straight from you. Your own ordering site, bag cards, a text club and texts on slow nights, done for you. Zero commission. 100 direct orders in 90 days or you don't pay.";
+  "Turn DoorDash and Uber Eats customers into regulars who order straight from you. Your own ordering site, bag and table cards, a text club and texts on slow nights, done for you. Zero commission. 100 direct orders in 90 days or every fee back.";
 
 // Social share image. The existing brand wordmark (2172x724). A dedicated
 // 1200x630 card would crop cleaner in some social previews - swap the path here
