@@ -11,7 +11,7 @@ import { REGULARS } from "@/lib/pricing";
 // reveals gate the headline, so it is the fast LCP element.
 export default function Hook() {
   return (
-    <section id="hook" className="relative overflow-hidden bg-bg px-4 pb-16 pt-24 sm:px-10 sm:pb-24 sm:pt-32">
+    <section id="hook" className="relative overflow-hidden bg-bg px-4 pb-8 pt-24 sm:px-10 sm:pb-10 sm:pt-32">
       <div
         aria-hidden
         className="pointer-events-none absolute right-[-10%] top-[8%] -z-10 h-[46vh] w-[46vh] rounded-full opacity-20 blur-3xl"

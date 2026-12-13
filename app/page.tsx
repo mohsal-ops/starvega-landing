@@ -1,6 +1,7 @@
 import Hook from "@/components/sections/Hook";
 import Problem from "@/components/sections/Problem";
 import Designs from "@/components/sections/Designs";
+import { OnThisPage, ScrollProgress } from "@/components/PageNav";
 import Proof from "@/components/sections/Proof";
 import Loyalty from "@/components/sections/Loyalty";
 import Toolkit from "@/components/sections/Toolkit";
@@ -28,7 +29,9 @@ export const revalidate = 300;
 export default function Home() {
   return (
     <main>
+      <ScrollProgress />
       <Hook />
+      <OnThisPage />
       <Designs />
       <Problem />
       <Proof />
